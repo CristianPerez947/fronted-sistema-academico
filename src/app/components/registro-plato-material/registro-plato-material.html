@@ -1,0 +1,78 @@
+<!-- plato.component.html -->
+<div class="container my-6 max-w-4xl mx-auto px-4">
+  <mat-card class="p-6 shadow-lg rounded-2xl">
+    <mat-card-header class="mb-4">
+      <mat-icon mat-card-avatar color="primary">restaurant</mat-icon>
+      <mat-card-title>Registro de Nuevo Plato</mat-card-title>
+      <mat-card-subtitle>Ingrese los detalles del plato para añadirlo al menú</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form  (ngSubmit)="enviar()" #formPlato="ngForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Nombre -->
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Nombre del Plato</mat-label>
+          <input matInput id="nombre" name="nombre" [(ngModel)]="plato.nombre" required placeholder="Ej. Lomo Saltado">
+          <mat-icon matSuffix>fastfood</mat-icon>
+        </mat-form-field>
+
+        <!-- Categoría -->
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Categoría</mat-label>
+          <mat-select id="categoria" name="categoria" [(ngModel)]="plato.categoria" required>
+            <mat-option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</mat-option>
+          </mat-select>
+          <mat-icon matSuffix>category</mat-icon>
+        </mat-form-field>
+
+        <!-- Precio -->
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Precio</mat-label>
+          <span matPrefix>S/. &nbsp;</span>
+          <input matInput type="number" step="0.50" id="precio" name="precio" [(ngModel)]="plato.precio" required placeholder="0.00">
+          <mat-icon matSuffix>payments</mat-icon>
+        </mat-form-field>
+
+        <!-- Tiempo -->
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Tiempo de Preparación (minutos)</mat-label>
+          <input matInput type="number" id="tiempo" name="tiempo" [(ngModel)]="plato.tiempo" required placeholder="Ej. 20">
+          <mat-icon matSuffix>timer</mat-icon>
+        </mat-form-field>
+
+        <!-- Fecha de Incorporación -->
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Fecha de Incorporación</mat-label>
+          <input matInput [matDatepicker]="picker" name="fechaIncorporacion" [(ngModel)]="plato.fechaIncorporacion" required>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Nivel Picante -->
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Nivel Picante</mat-label>
+          <mat-select id="nivelPicante" name="nivelPicante" [(ngModel)]="plato.nivelPicante" required>
+            <mat-option *ngFor="let nivel of nivelesPicante" [value]="nivel">{{ nivel }}</mat-option>
+          </mat-select>
+          <mat-icon matSuffix>local_fire_department</mat-icon>
+        </mat-form-field>
+
+        <!-- Descripción -->
+        <mat-form-field appearance="outline" class="col-span-1 md:col-span-2 w-full">
+          <mat-label>Descripción</mat-label>
+          <textarea matInput id="descripcion" name="descripcion" [(ngModel)]="plato.descripcion" rows="3" placeholder="Ingredientes principales o sugerencia de maridaje..."></textarea>
+        </mat-form-field>
+
+        <!-- Submit Button -->
+        <div class="col-span-1 md:col-span-2 flex justify-end gap-3 mt-2">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!formPlato.form.valid">
+            <mat-icon>save</mat-icon>
+            Registrar Plato
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
