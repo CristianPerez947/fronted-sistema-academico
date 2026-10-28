@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { Plato } from '../../models/plato';
 import { PlatoService } from '../../services/plato-service';
 
@@ -17,7 +17,7 @@ export class RegistroPlato {
     nombre: '',
     categoria: '',
     descripcion: '',
-    precio: '',
+    precio: 0,
     tiempo: 0,
     fechaIncorporacion: new Date(),
     nivelPicante: ''
@@ -28,13 +28,20 @@ export class RegistroPlato {
 
   constructor(private platoService: PlatoService) {}
 
-  registrar() {
+  registrar(form: NgForm) {
+    if (form.invalid) return;
+
     this.platoService.registrarPlato(this.plato).subscribe({
       next: (response) => {
-        this.mensajeExito = response.mensaje; // "Registro exitoso"
+        this.mensajeExito = response.mensaje;
         this.mensajeError = '';
         console.log('Objeto guardado:', response.data);
-        this.limpiarFormulario();
+        
+        // 3. Neteja i reinicia l'estat lògic del formulari correctament
+        form.resetForm({
+          tiempo: 0,
+          nivelPicante: ''
+        });
       },
       error: (error) => {
         console.error('Error al registrar:', error);
@@ -49,7 +56,7 @@ export class RegistroPlato {
       nombre: '',
       categoria: '',
       descripcion: '',
-      precio: '',
+      precio: 0,
       tiempo: 0,
       fechaIncorporacion: new Date(),
       nivelPicante: ''

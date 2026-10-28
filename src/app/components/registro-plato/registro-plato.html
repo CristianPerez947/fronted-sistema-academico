@@ -2,10 +2,14 @@
   <h2>Registro de Nuevo Plato</h2>
 
   <!-- Alertas de éxito o error -->
-  <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
-  <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+  @if (mensajeExito) {
+    <div class="alert alert-success">{{ mensajeExito }}</div>
+  }
+  @if (mensajeError) {
+    <div class="alert alert-danger">{{ mensajeError }}</div>
+  }
 
-  <form (ngSubmit)="registrar()" #formPlato="ngForm">
+  <form (ngSubmit)="registrar(formPlato)" #formPlato="ngForm">
     
     <!-- Fila 1: Nombre y Categoría -->
     <div class="row mb-3">
