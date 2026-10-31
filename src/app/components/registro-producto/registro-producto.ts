@@ -14,7 +14,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { UtilService } from '../../services/util-service';
 import { Categoria } from '../../models/categoria';
-
+import Swal from 'sweetalert2';
 interface ProductoFormControls {
   nombre: FormControl<string>;
   precio: FormControl<number | null>;
@@ -46,7 +46,7 @@ export class RegistroProducto {
   forms!: FormGroup<ProductoFormControls>;
 
   constructor(private utilService: UtilService){}
-  private lstCategorias: Categoria[] = [];
+  lstCategorias: Categoria[] = [];
 
   ngOnInit(): void {
 
@@ -72,8 +72,8 @@ export class RegistroProducto {
     });
 
     this.utilService.listaCategoriaProducto().subscribe({
-        next: (response) => {
-            this.lstCategorias = response
+        next: (response:any) => {
+            this.lstCategorias = response;
         }
     });
 

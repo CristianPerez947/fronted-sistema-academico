@@ -29,7 +29,9 @@
    <mat-form-field >
     <mat-label>Categoría</mat-label>
     <mat-select formControlName="categoria" placeholder="Seleccione">
-        
+         <mat-option *ngFor="let aux of lstCategorias" [value]="aux.idCategoria">
+            {{ aux.descripcion }}
+          </mat-option>
      </mat-select>
    </mat-form-field>
 
