@@ -15,6 +15,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { UtilService } from '../../services/util-service';
 import { Categoria } from '../../models/categoria';
 import Swal from 'sweetalert2';
+import { ProductoService } from '../../services/producto-service';
+import { Producto } from '../../models/producto';
 interface ProductoFormControls {
   nombre: FormControl<string>;
   precio: FormControl<number | null>;
@@ -45,8 +47,10 @@ export class RegistroProducto {
 
   forms!: FormGroup<ProductoFormControls>;
 
-  constructor(private utilService: UtilService){}
   lstCategorias: Categoria[] = [];
+  constructor(private utilService: UtilService, private productoService: ProductoService){}
+  
+ 
 
   ngOnInit(): void {
 
@@ -79,11 +83,29 @@ export class RegistroProducto {
 
   }
 
-
-
-
-
   enviar(){
+
+    const raw = this.forms.getRawValue();
+    const datos: Producto = {
+      idProducto : 0,
+      nombre: raw.nombre,
+      precio: raw.precio as number,
+      stock: raw.stock as number,
+      categoria : {
+          idCategoria : raw.categoria as number,
+          descripcion : ''
+      } ,
+    };
+    this.productoService.registrarProducto(datos).subscribe({
+        next: (response:any) => {
+              Swal.fire({
+                 title: 'UPC : Mensajes',
+                  text: response?.mensaje ?? 'Producto registrado correctamente',
+                  icon: 'info',
+              });
+              
+        }
+    });
 
   }
   
