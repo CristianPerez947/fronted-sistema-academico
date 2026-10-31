@@ -1,8 +1,13 @@
 import { Routes } from '@angular/router';
 import { RegistroPlato } from './components/registro-plato/registro-plato';
 import { RegistroPlatoMaterial } from './components/registro-plato-material/registro-plato-material';
+import { RegistroProducto } from './components/registro-producto/registro-producto';
 
 export const routes: Routes = [
+    //--Tabla primaria
     { path: 'registroPlatoBoostrap', component: RegistroPlato },
-    { path: 'registroPlatoMaterial', component: RegistroPlatoMaterial }
+    { path: 'registroPlatoMaterial', component: RegistroPlatoMaterial },
+    
+    //Registrar dos tablas relacionadas
+    { path: 'registroProducto', component: RegistroProducto }
 ];
