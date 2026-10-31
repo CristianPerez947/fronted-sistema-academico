@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
@@ -12,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { UtilService } from '../../services/util-service';
 
 interface ProductoFormControls {
   nombre: FormControl<string>;
@@ -41,9 +42,13 @@ interface ProductoFormControls {
 })
 export class RegistroProducto {
 
+  private utilService = Inject(UtilService);
+
   forms!: FormGroup<ProductoFormControls>;
 
   ngOnInit(): void {
+
+    
     this.forms = new FormGroup<ProductoFormControls>({
       nombre: new FormControl('', {
         nonNullable: true,
@@ -63,7 +68,17 @@ export class RegistroProducto {
         updateOn: 'blur',
       }),     
     });
+
+    
+    this.utilService.listaCategoriaProducto().subscribe({
+
+    });
+
   }
+
+
+
+
 
   enviar(){
 
