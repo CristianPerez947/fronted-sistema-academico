@@ -13,6 +13,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { UtilService } from '../../services/util-service';
+import { Categoria } from '../../models/categoria';
 
 interface ProductoFormControls {
   nombre: FormControl<string>;
@@ -42,9 +43,10 @@ interface ProductoFormControls {
 })
 export class RegistroProducto {
 
-  private utilService = Inject(UtilService);
-
   forms!: FormGroup<ProductoFormControls>;
+
+  constructor(private utilService: UtilService){}
+  private lstCategorias: Categoria[] = [];
 
   ngOnInit(): void {
 
@@ -69,9 +71,10 @@ export class RegistroProducto {
       }),     
     });
 
-    
     this.utilService.listaCategoriaProducto().subscribe({
-
+        next: (response) => {
+            this.lstCategorias = response
+        }
     });
 
   }
