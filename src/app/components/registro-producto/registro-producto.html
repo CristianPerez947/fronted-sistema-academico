@@ -16,7 +16,34 @@
     <input matInput formControlName="nombre" placeholder="Ej. Lapicero" maxlength="80" />
   </mat-form-field>
 
-  
+<mat-form-field>
+    <mat-label>Precio</mat-label>
+    <input matInput formControlName="precio" placeholder="Ej. 80.0" maxlength="80" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Stock</mat-label>
+    <input matInput formControlName="stock" placeholder="Ej. 50" maxlength="80" />
+  </mat-form-field>
+
+   <mat-form-field >
+    <mat-label>Categoría</mat-label>
+    <mat-select formControlName="categoria" placeholder="Seleccione">
+        
+     </mat-select>
+   </mat-form-field>
+
+   <div class="grid-full form-actions">
+      <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+        >
+           <mat-icon>save</mat-icon>
+           <span>Registrar Producto</span>
+        </button>
+    </div>
+
   </form>
 
 
