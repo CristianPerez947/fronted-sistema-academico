@@ -87,7 +87,6 @@ export class RegistroProducto {
 
     const raw = this.forms.getRawValue();
     const datos: Producto = {
-      idProducto : 0,
       nombre: raw.nombre,
       precio: raw.precio as number,
       stock: raw.stock as number,
