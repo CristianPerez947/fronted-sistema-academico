@@ -1,0 +1,70 @@
+<div class="container">
+    <mat-toolbar color="primary">
+        <span role="heading">Registro de Nuevo Docente</span>
+    </mat-toolbar>
+
+  <form [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+    <mat-form-field class="grid-full">
+      <mat-label>Nombres</mat-label>
+      <input matInput formControlName="nombres" placeholder="Ej. Carlos Ramírez" maxlength="80" />
+      @if (getError('nombres')) {
+        <mat-error>{{ getError('nombres') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Departamento</mat-label>
+      <mat-select formControlName="departamento" placeholder="Seleccione">
+        <mat-option *ngFor="let dep of lstDepartamentos" [value]="dep">
+          {{ dep }}
+        </mat-option>
+      </mat-select>
+      @if (getError('departamento')) {
+        <mat-error>{{ getError('departamento') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Provincia</mat-label>
+      <mat-select formControlName="provincia" placeholder="Seleccione">
+        <mat-option *ngFor="let pro of lstProvincias" [value]="pro">
+          {{ pro }}
+        </mat-option>
+      </mat-select>
+      @if (getError('provincia')) {
+        <mat-error>{{ getError('provincia') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Distrito</mat-label>
+      <mat-select formControlName="distrito" placeholder="Seleccione">
+        <mat-option *ngFor="let dis of lstDistritos" [value]="dis.idUbigeo">
+          {{ dis.distrito }}
+        </mat-option>
+      </mat-select>
+      @if (getError('distrito')) {
+        <mat-error>{{ getError('distrito') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+      >
+        <mat-icon>save</mat-icon>
+        <span>Registrar Docente</span>
+      </button>
+    </div>
+
+  </form>
+
+</div>

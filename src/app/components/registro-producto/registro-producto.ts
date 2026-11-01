@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+import { Component, inject, Inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
@@ -48,9 +48,9 @@ export class RegistroProducto {
   forms!: FormGroup<ProductoFormControls>;
 
   lstCategorias: Categoria[] = [];
-  constructor(private utilService: UtilService, private productoService: ProductoService){}
-  
- 
+
+  private readonly utilService = inject(UtilService);
+  private readonly productoService = inject(ProductoService);
 
   ngOnInit(): void {
 
