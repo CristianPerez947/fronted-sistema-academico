@@ -62,6 +62,28 @@ export class RegistroDocente {
 
     //se ejecutar al inicio se usa para cargar componentes del formulario
     ngOnInit(): void {
+
+        this.formsDoc = new FormGroup<DocenteFormControls>({
+              nombre: new FormControl('', {
+                nonNullable: true,
+                validators: [Validators.required, Validators.minLength(3), Validators.maxLength(80)],
+                updateOn: 'blur',
+              }),
+              departamento: new FormControl<string | null>(null, {
+                validators: [Validators.required],
+                updateOn: 'blur',
+              }),
+              provincia: new FormControl<string | null>(null, {
+                validators: [Validators.required],
+                updateOn: 'blur',
+              }),
+               distrito: new FormControl<string | null>(null, {
+                validators: [Validators.required],
+                updateOn: 'blur',
+              }),     
+            });
+
+
         this.ubigeoService.listaDepartamento().subscribe(
             {
               next: (response:any) => {
