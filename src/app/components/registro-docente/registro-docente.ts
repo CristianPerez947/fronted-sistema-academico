@@ -18,6 +18,8 @@ import Swal from 'sweetalert2';
 import { ProductoService } from '../../services/producto-service';
 import { Producto } from '../../models/producto';
 import { Ubigeo } from '../../models/ubigeo';
+import { UbigeoService } from '../../services/ubigeo-service';
+import { DocenteService } from '../../services/docente-service';
 
 interface DocenteFormControls {
   nombre: FormControl<string>;
@@ -54,9 +56,19 @@ export class RegistroDocente {
     lstProvincias: string[] = [];
     lstDistritos: Ubigeo[] = [];
 
+    //importar los services
+    private readonly ubigeoService = inject(UbigeoService);
+    private readonly docenteService = inject(DocenteService);
+
     //se ejecutar al inicio se usa para cargar componentes del formulario
     ngOnInit(): void {
-
+        this.ubigeoService.listaDepartamento().subscribe(
+            {
+              next: (response:any) => {
+                  this.lstDepartamentos = response;
+              }
+            }
+        );
     }
 
     //Para enviar datos al backend
