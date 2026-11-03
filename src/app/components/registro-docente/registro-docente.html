@@ -18,7 +18,8 @@
 
   <mat-form-field >
     <mat-label>Departamento</mat-label>
-    <mat-select formControlName="departamento" placeholder="Seleccione">
+    <mat-select formControlName="departamento" placeholder="Seleccione" 
+                                            (selectionChange)="cargaProvincia()">
          <mat-option *ngFor="let aux of lstDepartamentos" [value]="aux">
                {{ aux }}
          </mat-option>
@@ -29,7 +30,9 @@
    <mat-form-field >
     <mat-label>Provincia</mat-label>
     <mat-select formControlName="provincia" placeholder="Seleccione">
-        
+         <mat-option *ngFor="let aux of lstProvincias" [value]="aux">
+               {{ aux }}
+         </mat-option>
      </mat-select>
    </mat-form-field>
 

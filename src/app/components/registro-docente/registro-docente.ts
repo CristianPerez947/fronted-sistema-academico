@@ -67,19 +67,15 @@ export class RegistroDocente {
               nombre: new FormControl('', {
                 nonNullable: true,
                 validators: [Validators.required, Validators.minLength(3), Validators.maxLength(80)],
-                updateOn: 'blur',
               }),
               departamento: new FormControl<string | null>(null, {
                 validators: [Validators.required],
-                updateOn: 'blur',
               }),
               provincia: new FormControl<string | null>(null, {
                 validators: [Validators.required],
-                updateOn: 'blur',
               }),
                distrito: new FormControl<string | null>(null, {
                 validators: [Validators.required],
-                updateOn: 'blur',
               }),     
             });
 
@@ -96,5 +92,19 @@ export class RegistroDocente {
     //Para enviar datos al backend
     enviar(){
 
+    }
+
+    cargaProvincia(){
+      console.log(">>> cargaProvincia >> ");
+      let objDepa =  this.formsDoc.value.departamento;
+      console.log(">>> objDepa >> ", objDepa);
+
+      this.ubigeoService.listaProvincia(objDepa!).subscribe(
+            {
+              next: (response:any) => {
+                  this.lstProvincias = response;
+              }
+            }
+        );
     }
 }
