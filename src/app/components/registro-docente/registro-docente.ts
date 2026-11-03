@@ -107,4 +107,20 @@ export class RegistroDocente {
             }
         );
     }
+
+     cargaDistrito(){
+      console.log(">>> cargaDistrito >> ");
+      let objDepa =  this.formsDoc.value.departamento;
+      let objProv =  this.formsDoc.value.provincia;
+      console.log(">>> objDepa >> ", objDepa);
+      console.log(">>> objProv >> ", objProv);
+
+      this.ubigeoService.listaDistrito(objDepa!,objProv!).subscribe(
+            {
+              next: (response:any) => {
+                  this.lstDistritos = response;
+              }
+            }
+        );
+    }
 }
