@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { RegistroPlato } from './components/registro-plato/registro-plato';
 import { RegistroPlatoMaterial } from './components/registro-plato-material/registro-plato-material';
 import { RegistroProducto } from './components/registro-producto/registro-producto';
-import { RegistroDocente } from './components/registro-docente/registro-docente';
+
 
 export const routes: Routes = [
     //--Tabla primaria
@@ -12,6 +12,5 @@ export const routes: Routes = [
     //Registrar dos tablas relacionadas
     { path: 'registroProducto', component: RegistroProducto },
 
-    //Registro con UBigeo
-    { path: 'registroDocente', component: RegistroDocente }
+  
 ];
