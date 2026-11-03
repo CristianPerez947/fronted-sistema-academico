@@ -3,5 +3,28 @@
    <mat-toolbar color="primary">
         <span role="heading">Registro de Nuevo Docente</span>
    </mat-toolbar>
+  
+  <form [formGroup]="formsDoc"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+  <mat-form-field>
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="nombre" placeholder="Ej. Juan Perez" maxlength="80" />
+  </mat-form-field>
+
+  <mat-form-field >
+    <mat-label>Departamento</mat-label>
+    <mat-select formControlName="departamento" placeholder="Seleccione">
+         <mat-option *ngFor="let aux of lstCategorias" [value]="aux.idCategoria">
+            {{ aux.descripcion }}
+          </mat-option>
+     </mat-select>
+   </mat-form-field>
+
+  </form>
 
 </div>

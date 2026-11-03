@@ -17,6 +17,14 @@ import { Categoria } from '../../models/categoria';
 import Swal from 'sweetalert2';
 import { ProductoService } from '../../services/producto-service';
 import { Producto } from '../../models/producto';
+import { Ubigeo } from '../../models/ubigeo';
+
+interface DocenteFormControls {
+  nombre: FormControl<string>;
+  departamento: FormControl<string | null>;
+  provincia: FormControl<string | null>;
+  distrito: FormControl<string | null>;
+}
 
 @Component({
   selector: 'app-registro-docente',
@@ -37,4 +45,22 @@ import { Producto } from '../../models/producto';
   templateUrl: './registro-docente.html',
   styleUrl: './registro-docente.css',
 })
-export class RegistroDocente {}
+export class RegistroDocente {
+
+    formsDoc!: FormGroup<DocenteFormControls>;
+
+    //lista para llenar los combos
+    lstDepartamentos: string[] = [];
+    lstProvincias: string[] = [];
+    lstDistritos: Ubigeo[] = [];
+
+    //se ejecutar al inicio se usa para cargar componentes del formulario
+    ngOnInit(): void {
+
+    }
+
+    //Para enviar datos al backend
+    enviar(){
+
+    }
+}
