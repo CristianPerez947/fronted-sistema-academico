@@ -15,7 +15,7 @@ export class ListaRevistaMaterial {
 
     lstRevistas : Revista[] = [];
     private readonly revistaService = inject(RevistaService);
-  
+  displayedColumns: string[] = ['idRevista', 'nombre', 'pais', 'tipoRevista', 'estado'];
     ngOnInit(): void {
         this.revistaService.listaRevista().subscribe(
            {
