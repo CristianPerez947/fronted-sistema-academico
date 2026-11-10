@@ -1,5 +1,5 @@
 <p>Lista Revistas</p>
-<table class="datatable">
+<table id="idTabla" class="table table-striped table-bordered">
        <thead>
             <tr>
                 <th>ID</th><th>Nombre</th><th>País</th>
@@ -7,8 +7,15 @@
             </tr>
         </thead>
         <tbody>
+            @for (revista of lstRevistas; track revista) {
             <tr>
-                <th>1</th><th>1</th><th>1</th><th>1</th><th>1</th>
+                <td>{{ revista.idRevista }}</td>
+                <td>{{ revista.nombre }}</td>
+                <td>{{ revista.pais.nombre }}</td>
+                <td>{{ revista.tipoRevista.descripcion }}</td>
+                <td>{{ revista.estado }}</td>
             </tr>
+            }
         </tbody>
+
 </table>
