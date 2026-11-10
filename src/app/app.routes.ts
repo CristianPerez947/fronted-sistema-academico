@@ -3,6 +3,7 @@ import { RegistroPlato } from './components/registro-plato/registro-plato';
 import { RegistroPlatoMaterial } from './components/registro-plato-material/registro-plato-material';
 import { RegistroProducto } from './components/registro-producto/registro-producto';
 import { RegistroDocente } from './components/registro-docente/registro-docente';
+import { ListaRevista } from './components/lista-revista/lista-revista';
 
 
 export const routes: Routes = [
@@ -16,4 +17,6 @@ export const routes: Routes = [
     //Registrar dos tablas relacionadas con Ubigeo
     { path: 'registroDocente', component: RegistroDocente },
  
+    //Listados
+    { path: 'listaRevistaV1', component: ListaRevista },
 ];

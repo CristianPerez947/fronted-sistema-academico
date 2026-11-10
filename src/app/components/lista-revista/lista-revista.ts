@@ -19,8 +19,10 @@ export class ListaRevista {
          {
             next: (response:any) => {
                 this.lstRevistas = response;
+                console.log(">> this.lstRevistas >>",this.lstRevistas);
             }
           }
       );
+
   }
 }
