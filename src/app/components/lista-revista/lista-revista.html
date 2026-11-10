@@ -7,12 +7,12 @@
             </tr>
         </thead>
         <tbody>
-            @for (revista of lstRevistas; track revista) {
+            @for (revista of lstRevistas(); track revista.idRevista) {
             <tr>
                 <td>{{ revista.idRevista }}</td>
                 <td>{{ revista.nombre }}</td>
-                <td>{{ revista.pais?.nombre }}</td>
-                <td>{{ revista.tipoRevista?.descripcion }}</td>
+                <td>{{ revista.pais.nombre }}</td>
+                <td>{{ revista.tipoRevista.descripcion }}</td>
                 <td>{{ revista.estado }}</td>
             </tr>
             }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RevistaService } from '../../services/revista-service';
 import { Revista } from '../../models/revista';
 
@@ -8,17 +8,17 @@ import { Revista } from '../../models/revista';
   templateUrl: './lista-revista.html',
   styleUrl: './lista-revista.css',
 })
-export class ListaRevista {
+export class ListaRevista implements OnInit{
 
   
-  lstRevistas : Revista[] = [];
+   lstRevistas = signal<Revista[]>([]);
   private readonly revistaService = inject(RevistaService);
 
   ngOnInit(): void {
       this.revistaService.listaRevista().subscribe(
          {
             next: (response:any) => {
-                this.lstRevistas = response;
+                 this.lstRevistas.set(response);
                 console.log(">> this.lstRevistas >>",this.lstRevistas);
             }
           }
