@@ -4,6 +4,7 @@ import { RegistroPlatoMaterial } from './components/registro-plato-material/regi
 import { RegistroProducto } from './components/registro-producto/registro-producto';
 import { RegistroDocente } from './components/registro-docente/registro-docente';
 import { ListaRevista } from './components/lista-revista/lista-revista';
+import { ListaRevistaMaterial } from './components/lista-revista-material/lista-revista-material';
 
 
 export const routes: Routes = [
@@ -19,4 +20,5 @@ export const routes: Routes = [
  
     //Listados
     { path: 'listaRevistaV1', component: ListaRevista },
+    { path: 'listaRevistaV2', component: ListaRevistaMaterial },
 ];
