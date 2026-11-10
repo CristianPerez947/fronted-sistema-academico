@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RevistaService } from '../../services/revista-service';
 import { CommonModule } from '@angular/common';
 import { MatToolbar } from '@angular/material/toolbar';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Revista } from '../../models/revista';
 
 @Component({
@@ -13,15 +13,16 @@ import { Revista } from '../../models/revista';
 })
 export class ListaRevistaMaterial {
 
-    lstRevistas : Revista[] = [];
+  
+    dataSource = new MatTableDataSource<Revista>([]);
     private readonly revistaService = inject(RevistaService);
   displayedColumns: string[] = ['idRevista', 'nombre', 'pais', 'tipoRevista', 'estado'];
     ngOnInit(): void {
         this.revistaService.listaRevista().subscribe(
            {
               next: (response:any) => {
-                  this.lstRevistas = response;
-                  console.log(">> this.lstRevistas >>",this.lstRevistas);
+                  this.dataSource.data = response;
+                  
               }
             }
         );
