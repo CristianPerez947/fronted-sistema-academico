@@ -16,7 +16,7 @@ export class ListaRevistaMaterial {
   
     dataSource = new MatTableDataSource<Revista>([]);
     private readonly revistaService = inject(RevistaService);
-  displayedColumns: string[] = ['idRevista', 'nombre', 'pais', 'tipoRevista', 'estado'];
+  displayedColumns: string[] = ['idRevista', 'nombre', 'pais', 'tipoRevista', 'estado', 'fechacreacion'];
     ngOnInit(): void {
         this.revistaService.listaRevista().subscribe(
            {

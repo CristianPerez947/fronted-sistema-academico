@@ -32,9 +32,14 @@
     <!-- Columna Estado -->
     <ng-container matColumnDef="estado">
       <th mat-header-cell *matHeaderCellDef> Estado </th>
-      <td mat-cell *matCellDef="let revista"> {{ revista.estado }} </td>
+      <td mat-cell *matCellDef="let revista"> {{ revista.estado == 1 ?"Activo": "Inactivo"}} </td>
     </ng-container>
 
+    <ng-container matColumnDef="fechacreacion">
+      <th mat-header-cell *matHeaderCellDef> Fecha Creación </th>
+      <td mat-cell *matCellDef="let revista"> {{ revista.fechaCreacion}} </td>
+    </ng-container>
+    
     <!-- Filas de Cabecera y Datos -->
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
