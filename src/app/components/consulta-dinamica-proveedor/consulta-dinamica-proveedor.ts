@@ -1,23 +1,22 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ViewChild, OnInit, AfterViewInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { ProveedorService } from '../../services/proveedor-service';
 import { UtilService } from '../../services/util-service';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Categoria } from '../../models/categoria';
 import { Pais } from '../../models/pais';
 import { Datacatalogo } from '../../models/datacatalogo';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
 import Swal from 'sweetalert2';
 import { Proveedor } from '../../models/proveedor';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 
 interface ProveedorFormControls {
   nombre: FormControl<string>;
@@ -30,7 +29,6 @@ interface ProveedorFormControls {
 @Component({
   selector: 'app-consulta-dinamica-proveedor',
   imports: [CommonModule, 
-    MatToolbar, 
     MatTableModule, 
     MatIconModule,
     ReactiveFormsModule,
@@ -38,14 +36,15 @@ interface ProveedorFormControls {
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    MatIconModule,
     MatToolbarModule,
-    MatButtonModule
+    MatButtonModule,
+    MatPaginatorModule,   // nuevo
+    MatSortModule 
   ],
   templateUrl: './consulta-dinamica-proveedor.html',
   styleUrl: './consulta-dinamica-proveedor.css',
 })
-export class ConsultaDinamicaProveedor {
+export class ConsultaDinamicaProveedor implements OnInit, AfterViewInit{
 
     private proveedorService = inject(ProveedorService);
     private utilService = inject(UtilService); 
@@ -53,12 +52,16 @@ export class ConsultaDinamicaProveedor {
     forms2!: FormGroup<ProveedorFormControls>;
     
     //commbobox
-  lstPaises = signal<Pais[]>([]);
-  lstTipos = signal<Datacatalogo[]>([]);
+    lstPaises = signal<Pais[]>([]);
+    lstTipos = signal<Datacatalogo[]>([]);
   
     //grilla
     dataSource = new MatTableDataSource<Proveedor>([]);
-    displayedColumns: string[] = ['idProveedor', 'nombre', 'pais', 'tipoProveedor', 'estado', 'fechacreacion'];
+    displayedColumns: string[] = ['idProveedor', 'nombre', 'dni', 'pais', 'tipoProveedor', 'estado', 'fechacreacion'];
+
+    //Para paginación y ordenamiento
+    @ViewChild(MatPaginator) paginator!: MatPaginator;
+    @ViewChild(MatSort) sort!: MatSort;
 
 
     ngOnInit() {
@@ -73,15 +76,12 @@ export class ConsultaDinamicaProveedor {
             }),
             pais: new FormControl<number | null>(-1, {
               validators: [],
-              updateOn: 'blur',
             }),
             tipo: new FormControl<number | null>(-1, {
               validators: [],
-              updateOn: 'blur',
             }),
             estado: new FormControl<number | null>(-1, {
               validators: [],
-              updateOn: 'blur',
             }),
          });
 
@@ -93,6 +93,18 @@ export class ConsultaDinamicaProveedor {
             next: (response: any) => this.lstTipos.set(response),
           });
 
+
+           // Valor por el que se ordena cada columna (las anidadas necesitan esto)
+            this.dataSource.sortingDataAccessor = (p: any, columna: string) => {
+              switch (columna) {
+                case 'pais':          return p.pais?.nombre?.toLowerCase() ?? '';
+                case 'tipoProveedor': return p.tipo?.descripcion?.toLowerCase() ?? '';
+                case 'fechacreacion': return p.fechaRegistro ? new Date(p.fechaRegistro).getTime() : 0;
+                case 'nombre':
+                case 'dni':           return (p[columna] ?? '').toString().toLowerCase();
+                default:              return p[columna];   // idProveedor, estado (numéricos)
+              }
+            };
     }
 
 
@@ -112,12 +124,19 @@ export class ConsultaDinamicaProveedor {
                         next: (response:any) => {
                             console.log('Proveedores filtrados:', response);
                             this.dataSource.data = response;
+                            this.paginator?.firstPage();
                         },
                         error: (error) => {
-                            console.error('Error al filtrar proveedores:', error);
+                          console.error('Error al filtrar proveedores:', error);
+                          Swal.fire('Error', 'No se pudo consultar los proveedores.', 'error');
                         }
                  });
             }
     }); 
+  }
+
+   ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
   }
 }

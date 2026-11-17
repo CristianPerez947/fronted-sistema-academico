@@ -1,7 +1,7 @@
 <div class="container">
   <mat-toolbar color="primary">
     <mat-icon aria-hidden="true" style="margin-right: 8px;">person</mat-icon>
-    <span role="heading">Consulta Dinámica de Proveedores</span>
+    <span role="heading" aria-level="1">Consulta Dinámica de Proveedores</span>
   </mat-toolbar>
 
      
@@ -44,7 +44,7 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="w-100">
-            <mat-label>estado</mat-label>
+            <mat-label>Estado</mat-label>
             <mat-select formControlName="estado" placeholder="Seleccione un estado">
                 <mat-option [value]="-1">[Todos]</mat-option>
                 <mat-option [value]="0">Inactivo</mat-option>
@@ -62,46 +62,64 @@
 
         </form>
 
-  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 table">
+  <table mat-table matSort  [dataSource]="dataSource" class="mat-elevation-z8 table" style="margin-top: 20px;">
 
                 <!-- Columna ID -->
                 <ng-container matColumnDef="idProveedor">
-                <th mat-header-cell *matHeaderCellDef> ID </th>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Código </th>
                 <td mat-cell *matCellDef="let proveedor"> {{ proveedor.idProveedor }} </td>
                 </ng-container>
 
                 <!-- Columna Nombre -->
                 <ng-container matColumnDef="nombre">
-                <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Nombre </th>
                 <td mat-cell *matCellDef="let proveedor"> {{ proveedor.nombre }} </td>
+                </ng-container>
+
+                 <!-- Columna DNI -->
+                <ng-container matColumnDef="dni">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> DNI </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.dni }} </td>
                 </ng-container>
 
                 <!-- Columna País -->
                 <ng-container matColumnDef="pais">
-                <th mat-header-cell *matHeaderCellDef> País </th>
-                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.pais.nombre }} </td>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> País </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.pais?.nombre }} </td>
                 </ng-container>
 
                 <!-- Columna Tipo de Proveedor -->
                 <ng-container matColumnDef="tipoProveedor">
-                <th mat-header-cell *matHeaderCellDef> Tipo de Proveedor </th>
-                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.tipo.descripcion }} </td>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo de Proveedor </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.tipo?.descripcion }} </td>
                 </ng-container>
 
                 <!-- Columna Estado -->
                 <ng-container matColumnDef="estado">
-                <th mat-header-cell *matHeaderCellDef> Estado </th>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
                 <td mat-cell *matCellDef="let proveedor"> {{ proveedor.estado == 1 ?"Activo": "Inactivo"}} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="fechacreacion">
-                <th mat-header-cell *matHeaderCellDef> Fecha Creación </th>
-                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.fechaRegistro}} </td>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Fecha Creación </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.fechaRegistro | date:'dd/MM/yyyy'}} </td>
                 </ng-container>
                 
                 <!-- Filas de Cabecera y Datos -->
                 <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                 <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
+                <!-- Fila para mostrar cuando no hay datos -->
+                <tr class="mat-row" *matNoDataRow>
+                 <td class="mat-cell" [attr.colspan]="displayedColumns.length">No se encontraron proveedores</td>
+                </tr>
+
   </table>
+
+    <!-- Paginador, justo debajo de la tabla y antes de cerrar el div.container -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25]" 
+                [pageSize]="10" showFirstLastButtons
+                aria-label="Paginación de proveedores">
+    </mat-paginator>
+
 </div>
