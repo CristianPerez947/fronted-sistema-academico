@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
@@ -53,8 +53,8 @@ export class ConsultaDinamicaProveedor {
     forms2!: FormGroup<ProveedorFormControls>;
     
     //commbobox
-    lstPaises: Pais[] = [];
-    lstTipos: Datacatalogo[] = [];
+  lstPaises = signal<Pais[]>([]);
+  lstTipos = signal<Datacatalogo[]>([]);
   
     //grilla
     dataSource = new MatTableDataSource<Proveedor>([]);
@@ -85,17 +85,13 @@ export class ConsultaDinamicaProveedor {
             }),
          });
 
-        this.utilService.listaPaises().subscribe({
-            next: (response:any) => {
-                this.lstPaises = response;
-            }
-        });
+         this.utilService.listaPaises().subscribe({
+            next: (response: any) => this.lstPaises.set(response),
+          });
 
-         this.utilService.listaTipoProveedor().subscribe({
-            next: (response:any) => {
-                this.lstTipos = response;
-            }
-        });
+          this.utilService.listaTipoProveedor().subscribe({
+            next: (response: any) => this.lstTipos.set(response),
+          });
 
     }
 

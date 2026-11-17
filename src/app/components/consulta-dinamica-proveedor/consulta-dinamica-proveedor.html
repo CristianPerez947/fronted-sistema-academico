@@ -27,7 +27,7 @@
             <mat-label>País</mat-label>
             <mat-select formControlName="pais" placeholder="Seleccione un país">
                 <mat-option [value]="-1">[Todos]</mat-option>
-                @for (pais of lstPaises; track pais) {
+               @for (pais of lstPaises(); track pais.idPais) {
                 <mat-option [value]="pais.idPais">{{ pais.nombre }}</mat-option>
                 }
             </mat-select>
@@ -37,9 +37,9 @@
             <mat-label>Tipo</mat-label>
             <mat-select formControlName="tipo" placeholder="Seleccione un tipo">
                 <mat-option [value]="-1">[Todos]</mat-option>
-                @for (tipo of lstTipos; track tipo) {
-                <mat-option [value]="tipo.idDataCatalogo">{{ tipo.descripcion }}</mat-option>
-                }
+                @for (tipo of lstTipos(); track tipo.idDataCatalogo) {
+                    <mat-option [value]="tipo.idDataCatalogo">{{ tipo.descripcion }}</mat-option>
+                    }
             </mat-select>
         </mat-form-field>
 
