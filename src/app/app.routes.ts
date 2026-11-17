@@ -5,6 +5,7 @@ import { RegistroProducto } from './components/registro-producto/registro-produc
 import { RegistroDocente } from './components/registro-docente/registro-docente';
 import { ListaRevista } from './components/lista-revista/lista-revista';
 import { ListaRevistaMaterial } from './components/lista-revista-material/lista-revista-material';
+import { ConsultaDinamicaProveedor } from './components/consulta-dinamica-proveedor/consulta-dinamica-proveedor';
 
 
 export const routes: Routes = [
@@ -21,4 +22,8 @@ export const routes: Routes = [
     //Listados
     { path: 'listaRevistaV1', component: ListaRevista },
     { path: 'listaRevistaV2', component: ListaRevistaMaterial },
+
+    //Consultas
+    { path: 'consultaProveedor', component: ConsultaDinamicaProveedor },
+
 ];

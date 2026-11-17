@@ -1,0 +1,107 @@
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">person</mat-icon>
+    <span role="heading">Consulta Dinámica de Proveedores</span>
+  </mat-toolbar>
+
+     
+        <form [formGroup]="forms2"
+            class="form-grid"
+            autocomplete="off"
+            (ngSubmit)="filtrar()"
+            style="margin-top: 20px;"
+        >
+
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="nombre" placeholder="Ej. Lapicero" maxlength="80" />
+        </mat-form-field>
+
+         <mat-form-field appearance="outline" class="w-100">
+            <mat-label>DNI</mat-label>
+            <input matInput formControlName="dni" placeholder="Ej. 12345678" maxlength="8" />
+        </mat-form-field>
+
+
+         <mat-form-field appearance="outline" class="w-100">
+            <mat-label>País</mat-label>
+            <mat-select formControlName="pais" placeholder="Seleccione un país">
+                <mat-option [value]="-1">[Todos]</mat-option>
+                @for (pais of lstPaises; track pais) {
+                <mat-option [value]="pais.idPais">{{ pais.nombre }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+         <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="tipo" placeholder="Seleccione un tipo">
+                <mat-option [value]="-1">[Todos]</mat-option>
+                @for (tipo of lstTipos; track tipo) {
+                <mat-option [value]="tipo.idDataCatalogo">{{ tipo.descripcion }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>estado</mat-label>
+            <mat-select formControlName="estado" placeholder="Seleccione un estado">
+                <mat-option [value]="-1">[Todos]</mat-option>
+                <mat-option [value]="0">Inactivo</mat-option>
+                <mat-option [value]="1">Activo</mat-option>
+            </mat-select>
+        </mat-form-field>
+ 
+
+         <div class="grid-full form-actions">
+            <button mat-raised-button color="primary" type="submit">
+                <mat-icon>search</mat-icon>
+                <span>Filtrar</span>
+            </button>
+        </div>
+
+        </form>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 table">
+
+                <!-- Columna ID -->
+                <ng-container matColumnDef="idProveedor">
+                <th mat-header-cell *matHeaderCellDef> ID </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.idProveedor }} </td>
+                </ng-container>
+
+                <!-- Columna Nombre -->
+                <ng-container matColumnDef="nombre">
+                <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.nombre }} </td>
+                </ng-container>
+
+                <!-- Columna País -->
+                <ng-container matColumnDef="pais">
+                <th mat-header-cell *matHeaderCellDef> País </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.pais.nombre }} </td>
+                </ng-container>
+
+                <!-- Columna Tipo de Proveedor -->
+                <ng-container matColumnDef="tipoProveedor">
+                <th mat-header-cell *matHeaderCellDef> Tipo de Proveedor </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.tipo.descripcion }} </td>
+                </ng-container>
+
+                <!-- Columna Estado -->
+                <ng-container matColumnDef="estado">
+                <th mat-header-cell *matHeaderCellDef> Estado </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.estado == 1 ?"Activo": "Inactivo"}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="fechacreacion">
+                <th mat-header-cell *matHeaderCellDef> Fecha Creación </th>
+                <td mat-cell *matCellDef="let proveedor"> {{ proveedor.fechaRegistro}} </td>
+                </ng-container>
+                
+                <!-- Filas de Cabecera y Datos -->
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+</div>
