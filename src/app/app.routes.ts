@@ -6,9 +6,15 @@ import { RegistroDocente } from './components/registro-docente/registro-docente'
 import { ListaRevista } from './components/lista-revista/lista-revista';
 import { ListaRevistaMaterial } from './components/lista-revista-material/lista-revista-material';
 import { ConsultaDinamicaProveedor } from './components/consulta-dinamica-proveedor/consulta-dinamica-proveedor';
+import { LoginComponent } from './auth/login.component';
 
 
 export const routes: Routes = [
+
+      //login
+    { path: '', component: LoginComponent },
+    { path: 'login', component: LoginComponent },
+
     //--Tabla primaria
     { path: 'registroPlatoBoostrap', component: RegistroPlato },
     { path: 'registroPlatoMaterial', component: RegistroPlatoMaterial },
