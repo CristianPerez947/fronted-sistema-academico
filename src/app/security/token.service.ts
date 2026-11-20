@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Opcion } from './opcion';
 
 const TOKEN_KEY = 'AuthToken';
@@ -16,81 +17,92 @@ export class TokenService {
   roles: Array<string> = [];
   opciones: Array<Opcion> = [];
 
-  constructor() { }
+  private readonly isBrowser: boolean;
+
+  constructor(@Inject(PLATFORM_ID) platformId: Object) {
+    this.isBrowser = isPlatformBrowser(platformId);
+  }
+
+  // En SSR (Node) no existe sessionStorage: se devuelve null / se ignora la escritura.
+  private get storage(): Storage | null {
+    return this.isBrowser ? window.sessionStorage : null;
+  }
+
+  private set(key: string, value: string): void {
+    const s = this.storage;
+    if (!s) return;
+    s.removeItem(key);
+    s.setItem(key, value);
+  }
+
+  private get(key: string): string | null {
+    return this.storage?.getItem(key) ?? null;
+  }
 
   public setToken(token: string): void {
-    window.sessionStorage.removeItem(TOKEN_KEY);
-    window.sessionStorage.setItem(TOKEN_KEY, token);
+    this.set(TOKEN_KEY, token);
   }
 
   public getToken(): any {
-    return sessionStorage.getItem(TOKEN_KEY) ;
+    return this.get(TOKEN_KEY);
   }
 
   public setUserId(name: any): void {
-    window.sessionStorage.removeItem(USER_ID_KEY);
-    window.sessionStorage.setItem(USER_ID_KEY, name);
+    this.set(USER_ID_KEY, name);
   }
 
   public getUserId(): any {
-    return sessionStorage.getItem(USER_ID_KEY);
+    return this.get(USER_ID_KEY);
   }
 
-
   public setUserNameComplete(name: string): void {
-    window.sessionStorage.removeItem(NAME_KEY);
-    window.sessionStorage.setItem(NAME_KEY, name);
+    this.set(NAME_KEY, name);
   }
 
   public getUserNameComplete(): any {
-    return sessionStorage.getItem(NAME_KEY);
+    return this.get(NAME_KEY);
   }
 
   public setUserName(userName: string): void {
-    window.sessionStorage.removeItem(USERNAME_KEY);
-    window.sessionStorage.setItem(USERNAME_KEY, userName);
+    this.set(USERNAME_KEY, userName);
   }
 
   public getUserName(): any {
-    return sessionStorage.getItem(USERNAME_KEY);
+    return this.get(USERNAME_KEY);
   }
 
   public setAuthorities(authorities: string[]): void {
-    window.sessionStorage.removeItem(AUTHORITIES_KEY);
-    window.sessionStorage.setItem(AUTHORITIES_KEY, JSON.stringify(authorities));
+    this.set(AUTHORITIES_KEY, JSON.stringify(authorities));
   }
 
   public getAuthorities(): string[] {
     this.roles = [];
-    if (sessionStorage.getItem(AUTHORITIES_KEY)) {
-      JSON.parse(sessionStorage.getItem(AUTHORITIES_KEY)|| '{}').forEach(
-        (aux:any) => {
-          this.roles.push(aux.authorities);
-        }
-      );
+    const raw = this.get(AUTHORITIES_KEY);
+    if (raw) {
+      JSON.parse(raw).forEach((aux: any) => {
+        this.roles.push(aux.authorities);
+      });
     }
-    console.log(">>>> TokenService " + this.roles.length);
     return this.roles;
   }
 
   public setOpciones(opciones: Opcion[]): void {
-    window.sessionStorage.removeItem(OPCIONES_KEY);
-    window.sessionStorage.setItem(OPCIONES_KEY, JSON.stringify(opciones));
+    this.set(OPCIONES_KEY, JSON.stringify(opciones));
   }
 
   public getOpciones(): Opcion[] {
     this.opciones = [];
-    if (sessionStorage.getItem(OPCIONES_KEY)) {   
-      JSON.parse(sessionStorage.getItem(OPCIONES_KEY)|| '{}').forEach(
-        (aux:any) => {
-          this.opciones.push(aux);
-        }
-      );
+    const raw = this.get(OPCIONES_KEY);
+    if (raw) {
+      JSON.parse(raw).forEach((aux: any) => {
+        this.opciones.push(aux);
+      });
     }
     return this.opciones;
   }
 
   public logOut(): void {
-    window.sessionStorage.clear();
+    this.storage?.clear();
   }
 }
+
