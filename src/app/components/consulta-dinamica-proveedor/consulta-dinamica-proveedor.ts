@@ -18,6 +18,7 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import Swal from 'sweetalert2';
 import { finalize } from 'rxjs';
 import { Proveedor } from '../../models/proveedor';
+import { MenuComponent } from '../../menu/menu.component';
 
 interface ProveedorFormControls {
   nombre: FormControl<string>;
@@ -31,7 +32,7 @@ interface ProveedorFormControls {
   selector: 'app-consulta-dinamica-proveedor',
   imports: [CommonModule, MatTableModule, MatIconModule, ReactiveFormsModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatToolbarModule,
-    MatButtonModule, MatPaginatorModule, MatSortModule, MatProgressBarModule],
+    MatButtonModule, MatPaginatorModule, MatSortModule, MatProgressBarModule, MenuComponent],
   templateUrl: './consulta-dinamica-proveedor.html',
   styleUrl: './consulta-dinamica-proveedor.css',
 })

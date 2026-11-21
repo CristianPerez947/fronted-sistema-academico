@@ -17,6 +17,9 @@ import { Categoria } from '../../models/categoria';
 import Swal from 'sweetalert2';
 import { ProductoService } from '../../services/producto-service';
 import { Producto } from '../../models/producto';
+import { ConsultaDinamicaProveedor } from "../consulta-dinamica-proveedor/consulta-dinamica-proveedor";
+import { LoginComponent } from "../../auth/login.component";
+import { MenuComponent } from "../../menu/menu.component";
 interface ProductoFormControls {
   nombre: FormControl<string>;
   precio: FormControl<number | null>;
@@ -39,7 +42,11 @@ interface ProductoFormControls {
     MatIconModule,
     MatToolbarModule,
     MatSnackBarModule,
-    MatProgressSpinnerModule],
+    MatProgressSpinnerModule,
+    ConsultaDinamicaProveedor,
+    LoginComponent,
+    MenuComponent
+],
   templateUrl: './registro-producto.html',
   styleUrl: './registro-producto.css',
 })

@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Plato } from '../../models/plato';
 import { PlatoService } from '../../services/plato-service';
+import { MenuComponent } from "../../menu/menu.component";
 
 @Component({
   selector: 'app-registro-plato',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MenuComponent],
   templateUrl: './registro-plato.html',
   styleUrls: ['./registro-plato.css']
 })

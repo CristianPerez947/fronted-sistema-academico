@@ -20,6 +20,7 @@ import { Producto } from '../../models/producto';
 import { Ubigeo } from '../../models/ubigeo';
 import { UbigeoService } from '../../services/ubigeo-service';
 import { DocenteService } from '../../services/docente-service';
+import { MenuComponent } from "../../menu/menu.component";
 
 interface DocenteFormControls {
   nombre: FormControl<string>;
@@ -43,7 +44,9 @@ interface DocenteFormControls {
     MatIconModule,
     MatToolbarModule,
     MatSnackBarModule,
-    MatProgressSpinnerModule],
+    MatProgressSpinnerModule,
+    MenuComponent
+],
   templateUrl: './registro-docente.html',
   styleUrl: './registro-docente.css',
 })

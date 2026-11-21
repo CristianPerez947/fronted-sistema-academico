@@ -25,6 +25,7 @@ import Swal from 'sweetalert2';
 
 import { PlatoService } from '../../services/plato-service';
 import { Plato } from '../../models/plato';
+import { MenuComponent } from "../../menu/menu.component";
 
 /** Tipado de cada control del formulario */
 interface PlatoFormControls {
@@ -79,7 +80,8 @@ const fechaNoFuturaValidator: ValidatorFn = (ctrl: AbstractControl): ValidationE
     MatToolbarModule,
     MatSnackBarModule,
     MatProgressSpinnerModule,
-  ],
+    MenuComponent
+],
   templateUrl: './registro-plato-material.html',
   styleUrl: './registro-plato-material.css',
 })
