@@ -27,6 +27,7 @@ export class MenuComponent implements OnInit {
   opcConsulta : Opcion[] = [];
   opcCRUD : Opcion[] = [];
   opcTransacciones : Opcion[] = [];
+  opcAdministracion : Opcion[] = [];
 
   constructor(private tokenService: TokenService) {
     console.log("MenuComponent >>> constructor >>> " + this.tokenService.getToken());
@@ -43,13 +44,14 @@ export class MenuComponent implements OnInit {
     this.opcConsulta = opciones.filter(x => x.tipo === 2);
     this.opcCRUD = opciones.filter(x => x.tipo === 3);
     this.opcTransacciones = opciones.filter(x => x.tipo === 4);
+    this.opcAdministracion = opciones.filter(x => x.tipo === 5);
 
     console.log('Registro:', this.opcRegistro);
     console.log('Consulta:', this.opcConsulta);
     console.log('CRUD:', this.opcCRUD);
     console.log('Transacciones:', this.opcTransacciones);
+    console.log('Administración:', this.opcAdministracion);
 
-    
     if (this.tokenService.getToken()) {
       console.log("MenuComponent >>> this.isLogged = true >>> ");
       this.isLogged = true;

@@ -7,6 +7,9 @@ import { ListaRevista } from './components/lista-revista/lista-revista';
 import { ListaRevistaMaterial } from './components/lista-revista-material/lista-revista-material';
 import { ConsultaDinamicaProveedor } from './components/consulta-dinamica-proveedor/consulta-dinamica-proveedor';
 import { LoginComponent } from './auth/login.component';
+import { RegistroOpcion } from './components/registro-opcion/registro-opcion';
+import { RegistroRol } from './components/registro-rol/registro-rol';
+import { RegistroUsuario } from './components/registro-usuario/registro-usuario';
 
 
 export const routes: Routes = [
@@ -31,5 +34,10 @@ export const routes: Routes = [
 
     //Consultas
     { path: 'consultaProveedor', component: ConsultaDinamicaProveedor },
+
+    //Seguridad: opcion / rol + rol_has_opcion / usuario + usuario_has_rol
+    { path: 'registroOpcion', component: RegistroOpcion },
+    { path: 'registroRol', component: RegistroRol },
+    { path: 'registroUsuario', component: RegistroUsuario },
 
 ];
