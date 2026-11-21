@@ -11,7 +11,7 @@ npm install
 ng serve -o
 
 Colocar en el chrome
-http://localhost:4200/registroProducto
+http://localhost:4200/login
 
 
 Registrar Producto
@@ -54,7 +54,37 @@ http://localhost:8091/api/ubigeo/listaDepartamento
 http://localhost:8091/api/ubigeo/listaProvincia/Lima
 http://localhost:8091/api/ubigeo/listaDistrito/Lima/Lima
 
+Lista Revista
+---------------------------
+-Entidades
+ng g i models/revista
+ng g i models/pais
+ng g i models/datacatalogo
 
+-Services
+ng g s services/revista-service --skip-tests
 
+-Componentes
+ng g c components/lista-revista --skip-tests
+ng g c components/lista-revista-material --skip-tests
 
+EndPoint
+http://localhost:8091/api/revistas
 
+Lista Usuario - End Point Libre
+---------------------------
+
+https://jsonplaceholder.typicode.com/users
+
+-Entidades
+ng g i models/user
+ng g i models/address
+ng g i models/geo
+
+-Services
+ng g s services/user-service --skip-tests
+
+-Componentes
+ng g c components/lista-user --skip-tests
+
+ 
