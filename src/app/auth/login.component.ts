@@ -24,6 +24,8 @@ export class LoginComponent implements OnInit {
 
   isLogged = false;
   isLoginFail = false;
+  cargando = false;
+  verPassword = false;
   loginUsuario: LoginUsuario = {};
   roles: string[] = [];
   errMsj!: string;
@@ -48,6 +50,7 @@ export class LoginComponent implements OnInit {
   }
 
   onLogin(): void {
+    this.cargando = true;
     this.authService.login(this.loginUsuario).subscribe(
       (data:any) => {
           this.isLogged = true;
@@ -78,6 +81,7 @@ export class LoginComponent implements OnInit {
           console.log("onLogin() >> opciones >>> FIN >> " );
       },
       (err:any) => {
+          this.cargando = false;
           this.isLogged = false;
           this.errMsj = err.message;
           console.log(err);

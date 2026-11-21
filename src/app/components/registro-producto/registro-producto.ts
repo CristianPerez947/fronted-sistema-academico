@@ -43,8 +43,6 @@ interface ProductoFormControls {
     MatToolbarModule,
     MatSnackBarModule,
     MatProgressSpinnerModule,
-    ConsultaDinamicaProveedor,
-    LoginComponent,
     MenuComponent
 ],
   templateUrl: './registro-producto.html',

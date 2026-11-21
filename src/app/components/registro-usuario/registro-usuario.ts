@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -61,7 +61,7 @@ export class RegistroUsuario {
 
   forms!: FormGroup<UsuarioFormControls>;
 
-  lstRoles: Rol[] = [];
+  lstRoles = signal<Rol[]>([]);
 
   hidePassword = true;
 
@@ -120,7 +120,7 @@ export class RegistroUsuario {
 
     this.rolService.listaActivos().subscribe({
       next: (lista: Rol[]) => {
-        this.lstRoles = lista;
+        this.lstRoles.set(lista);
       },
     });
   }

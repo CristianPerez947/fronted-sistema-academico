@@ -9,15 +9,13 @@ import { AppSettings } from '../app.settings';
 })
 export class RolService {
 
-  private apiUrl = AppSettings.API_ENDPOINT + '/rol';
-
   constructor(private http: HttpClient) {}
 
   registrarRol(obj: RolRegistro): Observable<any> {
-    return this.http.post<any>(this.apiUrl, obj);
+    return this.http.post<any>(AppSettings.API_ENDPOINT + '/rol', obj);
   }
 
   listaActivos(): Observable<Rol[]> {
-    return this.http.get<Rol[]>(this.apiUrl + '/activos');
+    return this.http.get<Rol[]>(AppSettings.API_ENDPOINT + '/rol/activos');
   }
 }

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { Categoria } from '../models/categoria';
 import { Pais } from '../models/pais';
 import { Datacatalogo } from '../models/datacatalogo';
+import { AppSettings } from '../app.settings';
 
 
 @Injectable({
@@ -14,14 +15,14 @@ export class UtilService {
   constructor(private http: HttpClient){}
 
   listaCategoriaProducto(): Observable<Categoria[]>{
-    return this.http.get<Categoria[]>('http://localhost:8091/api/util/listaCategoriaDeProducto')
+    return this.http.get<Categoria[]>(AppSettings.API_ENDPOINT + '/util/listaCategoriaDeProducto')
   }
 
   listaPaises(): Observable<Pais[]>{
-    return this.http.get<Pais[]>('http://localhost:8091/api/util/listaPais')
+    return this.http.get<Pais[]>(AppSettings.API_ENDPOINT + '/util/listaPais')
   }
 
   listaTipoProveedor(): Observable<Datacatalogo[]>{
-    return this.http.get<Datacatalogo[]>('http://localhost:8091/api/util/listaTipoProveedor')
+    return this.http.get<Datacatalogo[]>(AppSettings.API_ENDPOINT + '/util/listaTipoProveedor')
   }
 }

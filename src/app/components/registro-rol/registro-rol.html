@@ -30,7 +30,7 @@
     <mat-form-field class="grid-full">
       <mat-label>Opciones del rol</mat-label>
       <mat-select formControlName="idOpciones" multiple placeholder="Seleccione una o más opciones">
-        <mat-optgroup *ngFor="let g of lstGrupos" [label]="g.titulo">
+        <mat-optgroup *ngFor="let g of lstGrupos()" [label]="g.titulo">
           <mat-option *ngFor="let op of g.opciones" [value]="op.idOpcion">
             {{ op.nombre }}
           </mat-option>

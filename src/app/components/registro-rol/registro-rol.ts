@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -46,7 +46,7 @@ export class RegistroRol {
   forms!: FormGroup<RolFormControls>;
 
   // Opciones activas agrupadas por tipo (Registro, Consulta, CRUD, Transacción)
-  lstGrupos: GrupoOpciones[] = [];
+  lstGrupos = signal<GrupoOpciones[]>([]);
 
   private readonly opcionService = inject(OpcionService);
   private readonly rolService = inject(RolService);
@@ -73,12 +73,12 @@ export class RegistroRol {
   private cargaOpciones() {
     this.opcionService.listaActivas().subscribe({
       next: (lista: Opcion[]) => {
-        this.lstGrupos = TIPOS_OPCION
+        this.lstGrupos.set(TIPOS_OPCION
           .map(t => ({
             titulo: t.nombre,
             opciones: lista.filter(o => o.tipo === t.id),
           }))
-          .filter(g => g.opciones.length > 0);
+          .filter(g => g.opciones.length > 0));
       },
     });
   }

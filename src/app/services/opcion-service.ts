@@ -9,15 +9,13 @@ import { AppSettings } from '../app.settings';
 })
 export class OpcionService {
 
-  private apiUrl = AppSettings.API_ENDPOINT + '/opcion';
-
   constructor(private http: HttpClient) {}
 
   registrarOpcion(obj: Opcion): Observable<any> {
-    return this.http.post<any>(this.apiUrl, obj);
+    return this.http.post<any>(AppSettings.API_ENDPOINT + '/opcion', obj);
   }
 
   listaActivas(): Observable<Opcion[]> {
-    return this.http.get<Opcion[]>(this.apiUrl + '/activas');
+    return this.http.get<Opcion[]>(AppSettings.API_ENDPOINT + '/opcion/activas');
   }
 }

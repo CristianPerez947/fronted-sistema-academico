@@ -79,7 +79,7 @@
     <mat-form-field class="grid-full">
       <mat-label>Roles del usuario</mat-label>
       <mat-select formControlName="idRoles" multiple placeholder="Seleccione uno o más roles">
-        <mat-option *ngFor="let aux of lstRoles" [value]="aux.idRol">
+        <mat-option *ngFor="let aux of lstRoles()" [value]="aux.idRol">
           {{ aux.nombre }}
         </mat-option>
       </mat-select>
