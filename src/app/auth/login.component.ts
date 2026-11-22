@@ -121,10 +121,11 @@ export class LoginComponent implements OnInit {
           this.isLogged = true;
 
           console.log("onLogin() >> data >>> " + JSON.stringify(data));
-          const payload = JSON.parse(atob(data.token.split('.')[1]));
+          // Primero se guarda el token y luego se decodifica en UTF-8 (atob rompe tildes y ñ)
+          this.tokenService.setToken(data.token);
+          const payload = this.tokenService.getPayload();
           console.log("onLogin() >> payload >>> " + JSON.stringify(payload));
 
-          this.tokenService.setToken(data.token);
           this.tokenService.setUserName(payload.login);
           this.tokenService.setUserNameComplete(payload.nombreCompleto)
           this.tokenService.setAuthorities(payload.roles);
