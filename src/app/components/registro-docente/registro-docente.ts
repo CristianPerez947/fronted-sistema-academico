@@ -21,12 +21,13 @@ import { Ubigeo } from '../../models/ubigeo';
 import { UbigeoService } from '../../services/ubigeo-service';
 import { DocenteService } from '../../services/docente-service';
 import { MenuComponent } from "../../menu/menu.component";
+import { Docente } from '../../models/docente';
 
 interface DocenteFormControls {
   nombre: FormControl<string>;
   departamento: FormControl<string | null>;
   provincia: FormControl<string | null>;
-  distrito: FormControl<string | null>;
+  distrito: FormControl<number | null>;
 }
 
 @Component({
@@ -54,6 +55,10 @@ export class RegistroDocente {
 
     formsDoc!: FormGroup<DocenteFormControls>;
 
+    // Mensajes de éxito / error (como en registro-plato)
+    mensajeExito: string = '';
+    mensajeError: string = '';
+
     //lista para llenar los combos
     lstDepartamentos: string[] = [];
     lstProvincias: string[] = [];
@@ -77,7 +82,7 @@ export class RegistroDocente {
               provincia: new FormControl<string | null>(null, {
                 validators: [Validators.required],
               }),
-               distrito: new FormControl<string | null>(null, {
+               distrito: new FormControl<number | null>(null, {
                 validators: [Validators.required],
               }),     
             });
@@ -95,10 +100,48 @@ export class RegistroDocente {
     //Para enviar datos al backend
     enviar(){
 
+      if (this.formsDoc.invalid) {
+        this.formsDoc.markAllAsTouched();
+        return;
+      }
+
+      const raw = this.formsDoc.getRawValue();
+      const distrito = this.lstDistritos.find(d => d.idUbigeo === raw.distrito);
+
+      const datos: Docente = {
+        nombres: raw.nombre.trim(),
+        ubigeo: {
+          idUbigeo: raw.distrito as number,
+          departamento: raw.departamento as string,
+          provincia: raw.provincia as string,
+          distrito: distrito?.distrito ?? ''
+        }
+      };
+
+      this.docenteService.registrarDocente(datos).subscribe({
+        next: (response: any) => {
+          this.mensajeExito = response?.mensaje ?? 'Docente registrado correctamente';
+          this.mensajeError = '';
+          console.log('Objeto guardado:', response?.data);
+
+          // Limpiar formulario y combos dependientes
+          this.formsDoc.reset({ nombre: '', departamento: null, provincia: null, distrito: null });
+          this.lstProvincias = [];
+          this.lstDistritos = [];
+        },
+        error: (err: any) => {
+          console.error('Error al registrar:', err);
+          this.mensajeError = err?.error?.mensaje ?? 'Ocurrió un error al registrar el docente.';
+          this.mensajeExito = '';
+        }
+      });
     }
 
     cargaProvincia(){
       console.log(">>> cargaProvincia >> ");
+      this.formsDoc.patchValue({ provincia: null, distrito: null });
+      this.lstProvincias = [];
+      this.lstDistritos = [];
       let objDepa =  this.formsDoc.value.departamento;
       console.log(">>> objDepa >> ", objDepa);
 
@@ -113,6 +156,8 @@ export class RegistroDocente {
 
      cargaDistrito(){
       console.log(">>> cargaDistrito >> ");
+      this.formsDoc.patchValue({ distrito: null });
+      this.lstDistritos = [];
       let objDepa =  this.formsDoc.value.departamento;
       let objProv =  this.formsDoc.value.provincia;
       console.log(">>> objDepa >> ", objDepa);

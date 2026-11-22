@@ -10,6 +10,7 @@ import { LoginComponent } from './auth/login.component';
 import { RegistroOpcion } from './components/registro-opcion/registro-opcion';
 import { RegistroRol } from './components/registro-rol/registro-rol';
 import { RegistroUsuario } from './components/registro-usuario/registro-usuario';
+import { CrudProveedor } from './components/crud-proveedor/crud-proveedor';
 
 
 export const routes: Routes = [
@@ -40,4 +41,6 @@ export const routes: Routes = [
     { path: 'registroRol', component: RegistroRol },
     { path: 'registroUsuario', component: RegistroUsuario },
 
+      //CRUD
+    { path: 'crudProveedor', component: CrudProveedor },
 ];
