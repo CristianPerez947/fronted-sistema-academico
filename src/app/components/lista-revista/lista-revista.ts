@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RevistaService } from '../../services/revista-service';
 import { Revista } from '../../models/revista';
@@ -5,7 +6,7 @@ import { MenuComponent } from "../../menu/menu.component";
 
 @Component({
   selector: 'app-lista-revista',
-  imports: [MenuComponent],
+  imports: [MenuComponent, DatePipe],
   templateUrl: './lista-revista.html',
   styleUrl: './lista-revista.css',
 })
