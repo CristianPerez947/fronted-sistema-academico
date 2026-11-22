@@ -80,7 +80,11 @@ export class TokenService {
     const raw = this.get(AUTHORITIES_KEY);
     if (raw) {
       JSON.parse(raw).forEach((aux: any) => {
-        this.roles.push(aux.authorities);
+        // El rol puede venir como texto o como objeto con distintos nombres de campo
+        const rol = typeof aux === 'string'
+          ? aux
+          : (aux?.authorities ?? aux?.authority ?? aux?.nombre ?? aux?.rol);
+        if (rol) this.roles.push(rol);
       });
     }
     return this.roles;
@@ -99,6 +103,19 @@ export class TokenService {
       });
     }
     return this.opciones;
+  }
+
+  /** Claims del JWT guardado (login, nombreCompleto, roles, etc.). null si no hay token o es inválido. */
+  public getPayload(): any {
+    const token = this.getToken();
+    if (!token) return null;
+    try {
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes)); // UTF-8: respeta tildes y ñ
+    } catch {
+      return null;
+    }
   }
 
   public logOut(): void {

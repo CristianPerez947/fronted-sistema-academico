@@ -7,6 +7,7 @@ import { TokenService } from '../security/token.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MenuComponent } from '../menu/menu.component';
+import { UsuarioPerfil } from '../models/usuario';
 
 @Component({
   selector: 'app-login',
@@ -29,6 +30,7 @@ export class LoginComponent implements OnInit {
   loginUsuario: LoginUsuario = {};
   roles: string[] = [];
   errMsj!: string;
+  perfil: UsuarioPerfil | null = null;
 
   constructor(
     private tokenService: TokenService,
@@ -40,13 +42,76 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
 
+    // Mensaje dejado por el menú al cerrar sesión
+    if (typeof window !== 'undefined') {
+      const msg = window.sessionStorage.getItem('mensajeLogin');
+      if (msg) {
+        window.sessionStorage.removeItem('mensajeLogin');
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: 'info',
+          title: msg,
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true
+        });
+      }
+    }
 
     if (this.tokenService.getToken()) {
         this.isLogged = true;
         this.isLoginFail = false;
         this.roles = this.tokenService.getAuthorities();
+        this.cargarPerfil();
    }
 
+  }
+
+  /** Arma el perfil solo con los datos (claims) del token JWT. */
+  cargarPerfil(): void {
+    const p = this.tokenService.getPayload() ?? {};
+    console.log("cargarPerfil() >> claims del token >>> " + JSON.stringify(p));
+
+    // Devuelve el primer claim que exista, aceptando varios nombres posibles
+    const pick = (...keys: string[]): any => {
+      for (const k of keys) {
+        if (p[k] !== undefined && p[k] !== null && p[k] !== '') return p[k];
+      }
+      return undefined;
+    };
+
+    // La fecha puede venir como yyyy-MM-dd o como milisegundos
+    let fechaNac = pick('fechaNacimiento', 'fecha_nacimiento', 'fecNacimiento', 'fechaNac');
+    if (typeof fechaNac === 'number') {
+      fechaNac = new Date(fechaNac).toISOString().substring(0, 10);
+    }
+
+    const id = this.tokenService.getUserId() ?? pick('idUsuario', 'id');
+
+    this.perfil = {
+      idUsuario: id ? Number(id) : undefined,
+      login: this.tokenService.getUserName() ?? pick('login', 'sub'),
+      nombreCompleto: this.tokenService.getUserNameComplete() ?? pick('nombreCompleto'),
+      nombres: pick('nombres', 'nombre'),
+      apellidos: pick('apellidos', 'apellido'),
+      dni: pick('dni', 'documento'),
+      correo: pick('correo', 'email'),
+      fechaNacimiento: fechaNac,
+      direccion: pick('direccion', 'address'),
+      roles: this.tokenService.getAuthorities()
+    };
+  }
+
+  iniciales(): string {
+    const nombre = (this.perfil?.nombreCompleto || this.perfil?.login || '?').trim();
+    return nombre.split(/\s+/).slice(0, 2).map(x => x.charAt(0).toUpperCase()).join('');
+  }
+
+  // yyyy-MM-dd -> dd/MM/yyyy (sin pasar por Date para evitar desfase de zona horaria)
+  fecha(f?: string): string {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f ?? '');
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : (f || '');
   }
 
   onLogin(): void {
@@ -66,7 +131,8 @@ export class LoginComponent implements OnInit {
           this.tokenService.setUserId(payload.idUsuario);
           this.tokenService.setOpciones(payload.opciones);
 
-          this.roles = payload.roles;
+          this.roles = this.tokenService.getAuthorities();
+          this.cargarPerfil();
           this.router.navigate(['/']);
 
           console.log("onLogin() >> token >>> " +  this.tokenService.getToken());

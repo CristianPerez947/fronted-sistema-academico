@@ -11,3 +11,19 @@ export interface UsuarioRegistro {
     direccion: string;
     idRoles: number[];
 }
+
+
+/** Datos del usuario logeado (sesión + datos completos del backend, si están disponibles). */
+export interface UsuarioPerfil {
+
+    idUsuario?: number;
+    nombres?: string;
+    apellidos?: string;
+    nombreCompleto?: string;
+    dni?: string;
+    login?: string;
+    correo?: string;
+    fechaNacimiento?: string;   // yyyy-MM-dd
+    direccion?: string;
+    roles: string[];
+}

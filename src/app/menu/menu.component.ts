@@ -34,7 +34,7 @@ export class MenuComponent implements OnInit {
   // Solo se guardan los grupos que tienen al menos una opción
   grupos: GrupoMenu[] = [];
 
-  constructor(private tokenService: TokenService) {}
+  constructor(private tokenService: TokenService, private router: Router) {}
 
   ngOnInit() {
     this.isLogged = !!this.tokenService.getToken();
@@ -61,7 +61,12 @@ export class MenuComponent implements OnInit {
 
   onLogOut(): void {
     this.tokenService.logOut();
-    window.location.reload();
+
+    // El mensaje sobrevive al reload; el login lo lee y lo elimina (ver LoginComponent)
+    sessionStorage.setItem('mensajeLogin', 'Ha salido de sesión');
+
+    // Ir al formulario de login y recargar para limpiar todo el estado de la sesión
+    this.router.navigate(['/login']).then(() => window.location.reload());
   }
 
 }

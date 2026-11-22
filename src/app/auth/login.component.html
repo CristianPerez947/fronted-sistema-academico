@@ -1,11 +1,23 @@
 <app-menu></app-menu>
 
-<!-- Ya con sesión -->
+<!-- Ya con sesión: datos del usuario y roles -->
 <div class="login-wrap" *ngIf="isLogged; else loggedOut">
-  <div class="login-card text-center">
-    <span class="login-icon ok"><i class="fas fa-check"></i></span>
-    <h2 class="login-title">Ya has iniciado sesión</h2>
-    <p class="login-sub">Puedes usar las opciones del menú superior.</p>
+  <div class="perfil-card" *ngIf="perfil">
+
+    <div class="perfil-head">
+      <span class="perfil-avatar">{{ iniciales() }}</span>
+      <div class="perfil-head-txt">
+        <h2 class="perfil-nombre">{{ perfil.nombreCompleto || ((perfil.nombres || '') + ' ' + (perfil.apellidos || '')) }}</h2>
+        <span class="perfil-badge"><i class="fas fa-check-circle"></i> Sesión activa</span>
+      </div>
+    </div>
+
+    <h3 class="perfil-sec"><i class="fas fa-user-shield"></i> Roles</h3>
+    <div class="roles">
+      <span class="rol-chip" *ngFor="let r of perfil.roles">{{ r }}</span>
+      <span class="dato-val" *ngIf="perfil.roles.length === 0">—</span>
+    </div>
+
   </div>
 </div>
 
