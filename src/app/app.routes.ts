@@ -13,6 +13,7 @@ import { RegistroUsuario } from './components/registro-usuario/registro-usuario'
 import { CrudProveedor } from './components/crud-proveedor/crud-proveedor';
 import { TransaccionCompras } from './components/transaccion-compras/transaccion-compras';
 import { ReporteProveedorTabla } from './components/reporte-proveedor-tabla/reporte-proveedor-tabla';
+import { ReporteProveedor } from './components/reporte-proveedor/reporte-proveedor';
 
 
 export const routes: Routes = [
@@ -49,10 +50,14 @@ export const routes: Routes = [
     //Transacciones
     { path: 'transaccionCompras', component: TransaccionCompras },
 
-    //Reporte
-    //npm install jspdf jspdf-autotable xlsx
-    //{ path: 'reporteProveedor', component: ReporteProveedor },
 
-      //Reporte
-    { path: 'reporteProveedor', component: ReporteProveedorTabla },
+    //Reporte graficos
+    //npm install ng2-charts chart.js
+    //npm ls ng2-charts chart.js
+    { path: 'reporteProveedor', component: ReporteProveedor },
+      
+    //Reporte de exportacion de datos (PDF, Excel)
+    //npm install jspdf jspdf-autotable xlsx  
+    //npm ls jspdf jspdf-autotable xlsx
+    { path: 'reporteProveedorTabla', component: ReporteProveedorTabla },
 ];
