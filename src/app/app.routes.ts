@@ -11,6 +11,8 @@ import { RegistroOpcion } from './components/registro-opcion/registro-opcion';
 import { RegistroRol } from './components/registro-rol/registro-rol';
 import { RegistroUsuario } from './components/registro-usuario/registro-usuario';
 import { CrudProveedor } from './components/crud-proveedor/crud-proveedor';
+import { TransaccionCompras } from './components/transaccion-compras/transaccion-compras';
+import { ReporteProveedorTabla } from './components/reporte-proveedor-tabla/reporte-proveedor-tabla';
 
 
 export const routes: Routes = [
@@ -41,6 +43,16 @@ export const routes: Routes = [
     { path: 'registroRol', component: RegistroRol },
     { path: 'registroUsuario', component: RegistroUsuario },
 
-      //CRUD
+    //CRUD
     { path: 'crudProveedor', component: CrudProveedor },
+
+    //Transacciones
+    { path: 'transaccionCompras', component: TransaccionCompras },
+
+    //Reporte
+    //npm install jspdf jspdf-autotable xlsx
+    //{ path: 'reporteProveedor', component: ReporteProveedor },
+
+      //Reporte
+    { path: 'reporteProveedor', component: ReporteProveedorTabla },
 ];

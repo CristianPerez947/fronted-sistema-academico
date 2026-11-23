@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
     private authService: AuthService,
     private router: Router
   ) {
-    console.log("constructor >> constructor >>> " + this.tokenService.getToken());
+
    }
 
   ngOnInit() {
@@ -134,7 +134,6 @@ export class LoginComponent implements OnInit {
 
           this.roles = this.tokenService.getAuthorities();
           this.cargarPerfil();
-          this.router.navigate(['/']);
 
           console.log("onLogin() >> token >>> " +  this.tokenService.getToken());
           console.log("onLogin() >> setUserName >>> " +  this.tokenService.getUserName());
@@ -146,6 +145,12 @@ export class LoginComponent implements OnInit {
             console.log(" >> onLogin() >> " +  obj.nombre ); 
           });
           console.log("onLogin() >> opciones >>> FIN >> " );
+
+          // La app es zoneless: sin esto la pantalla no se redibuja tras el login, y
+          // router.navigate(['/']) no hace nada porque '/' ya es la ruta del login.
+          // Recargar muestra el perfil y reconstruye el menú con las opciones del token.
+          this.cargando = false;
+          window.location.reload();
       },
       (err:any) => {
           this.cargando = false;
