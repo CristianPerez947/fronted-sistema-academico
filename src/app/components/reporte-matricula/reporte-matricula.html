@@ -1,0 +1,46 @@
+<app-menu></app-menu>
+
+<main class="reporte">
+  <mat-toolbar color="primary">
+    <h1>Reporte de matrículas</h1>
+  </mat-toolbar>
+
+  @if (cargando()) {
+    <p role="status">Cargando el reporte…</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button mat-stroked-button type="button" (click)="cargarReporte()">Reintentar</button>
+  } @else if (reporte(); as datos) {
+    @if (total()) {
+      <p>Total de matrículas <strong>{{ total() }}</strong></p>
+      <div class="graficas">
+        <section aria-labelledby="titulo-estados">
+          <h2 id="titulo-estados">Matrículas por estado</h2>
+          <div class="grafica">
+            <canvas baseChart type="doughnut" [data]="datosPorEstado()"
+              [options]="opcionesEstado" aria-hidden="true"></canvas>
+          </div>
+          <dl>
+            @for (fila of datos.porEstado; track $index) {
+              <div><dt>{{ fila.etiqueta }}</dt><dd>{{ fila.cantidad }}</dd></div>
+            }
+          </dl>
+        </section>
+        <section aria-labelledby="titulo-periodos">
+          <h2 id="titulo-periodos">Matrículas por periodo académico</h2>
+          <div class="grafica">
+            <canvas baseChart type="bar" [data]="datosPorPeriodo()"
+              [options]="opcionesPeriodo" aria-hidden="true"></canvas>
+          </div>
+          <dl>
+            @for (fila of datos.porPeriodo; track $index) {
+              <div><dt>{{ fila.etiqueta }}</dt><dd>{{ fila.cantidad }}</dd></div>
+            }
+          </dl>
+        </section>
+      </div>
+    } @else {
+      <p role="status">Aún no hay matrículas registradas.</p>
+    }
+  }
+</main>

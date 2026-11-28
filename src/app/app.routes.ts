@@ -31,6 +31,10 @@ export const routes: Routes = [
 
     //Registrar dos tablas relacionadas con Ubigeo
     { path: 'registroDocente', component: RegistroDocente },
+    {
+      path: 'registroMatricula',
+      loadComponent: () => import('./components/registro-matricula/registro-matricula').then(m => m.RegistroMatricula),
+    },
  
     //Listados
     { path: 'listaRevistaV1', component: ListaRevista },
@@ -38,6 +42,10 @@ export const routes: Routes = [
 
     //Consultas
     { path: 'consultaProveedor', component: ConsultaDinamicaProveedor },
+    {
+      path: 'consultaMatricula',
+      loadComponent: () => import('./components/consulta-matricula/consulta-matricula').then(m => m.ConsultaMatricula),
+    },
 
     //Seguridad: opcion / rol + rol_has_opcion / usuario + usuario_has_rol
     { path: 'registroOpcion', component: RegistroOpcion },
@@ -55,6 +63,10 @@ export const routes: Routes = [
     //npm install ng2-charts chart.js
     //npm ls ng2-charts chart.js
     { path: 'reporteProveedor', component: ReporteProveedor },
+    {
+      path: 'reporteMatricula',
+      loadComponent: () => import('./components/reporte-matricula/reporte-matricula').then(m => m.ReporteMatricula),
+    },
       
     //Reporte de exportacion de datos (PDF, Excel)
     //npm install jspdf jspdf-autotable xlsx  

@@ -39,7 +39,11 @@ export class MenuComponent implements OnInit {
   ngOnInit() {
     this.isLogged = !!this.tokenService.getToken();
 
-    const opciones = this.tokenService.getOpciones();
+    const opciones = [...this.tokenService.getOpciones()];
+    const tieneAccesoMatricula = opciones.some(opcion => opcion.ruta === 'registroMatricula');
+    if (tieneAccesoMatricula && !opciones.some(opcion => opcion.ruta === 'consultaMatricula')) {
+      opciones.push({ nombre: 'Matrícula', ruta: 'consultaMatricula', tipo: 2 });
+    }
 
     const definicion = [
       { id: 'Registros',       titulo: 'Registros',              icono: 'fa-edit', tipo: 1 },
@@ -57,6 +61,16 @@ export class MenuComponent implements OnInit {
         opciones: opciones.filter(x => x.tipo === d.tipo)
       }))
       .filter(g => g.opciones.length > 0);
+
+    if (tieneAccesoMatricula) {
+      const indiceConsultas = this.grupos.findIndex(grupo => grupo.id === 'Consultas');
+      this.grupos.splice(indiceConsultas + 1, 0, {
+        id: 'Reportes',
+        titulo: 'Reportes',
+        icono: 'fa-chart-bar',
+        opciones: [{ nombre: 'Matrícula', ruta: 'reporteMatricula' }],
+      });
+    }
   }
 
   onLogOut(): void {

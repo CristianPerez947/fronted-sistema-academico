@@ -1,0 +1,84 @@
+<app-menu></app-menu>
+
+<main class="consulta">
+  <mat-toolbar color="primary">
+    <h1>Consulta de matrículas</h1>
+  </mat-toolbar>
+
+  @if (cargandoFiltros()) {
+    <p role="status">Cargando los filtros…</p>
+  } @else if (errorFiltros()) {
+    <p role="alert">No se pudieron cargar los filtros.</p>
+    <button mat-stroked-button type="button" (click)="cargarFiltros()">Reintentar</button>
+  } @else {
+    <form [formGroup]="filtros" (ngSubmit)="buscar()">
+      <mat-form-field>
+        <mat-label>Estudiante</mat-label>
+        <mat-select formControlName="idEstudiante" placeholder="Todos los estudiantes">
+          <mat-option [value]="null">Todos los estudiantes</mat-option>
+          @for (estudiante of estudiantes(); track estudiante.idEstudiante) {
+            <mat-option [value]="estudiante.idEstudiante">
+              {{ estudiante.codigoEstudiante }} · {{ estudiante.usuario.nombreCompleto }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Estado de matrícula</mat-label>
+        <mat-select formControlName="idEstadoMatricula" placeholder="Todos los estados">
+          <mat-option [value]="null">Todos los estados</mat-option>
+          @for (estado of estados(); track estado.idDataCatalogo) {
+            <mat-option [value]="estado.idDataCatalogo">{{ estado.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="acciones">
+        <button mat-raised-button color="primary" type="submit"
+          [disabled]="buscando() || (filtros.controls.idEstudiante.value === null
+            && filtros.controls.idEstadoMatricula.value === null)">
+          Buscar
+        </button>
+      </div>
+    </form>
+
+    @if (buscando()) {
+      <p role="status">Buscando matrículas…</p>
+    } @else if (errorConsulta()) {
+      <p role="alert">{{ errorConsulta() }}</p>
+    } @else if (resultados(); as filas) {
+      @if (filas.length) {
+        <div class="resultados">
+          <table class="table table-striped align-middle">
+            <caption class="caption-top">Matrículas encontradas ({{ filas.length }})</caption>
+            <thead>
+              <tr>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Curso y sección</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha de matrícula</th>
+                <th scope="col" class="monto">Monto pagado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (fila of filas; track fila.idMatricula) {
+                <tr>
+                  <td>{{ fila.nombreEstudiante }} <small>{{ fila.codigoEstudiante }}</small></td>
+                  <td>{{ fila.curso }} <small>{{ fila.aula }} · {{ fila.periodo }}</small></td>
+                  <td>{{ fila.estado }}</td>
+                  <td>{{ (fila.fechaMatricula | date:'dd/MM/yyyy HH:mm') ?? '—' }}</td>
+                  <td class="monto">{{ (fila.montoPago | currency:'PEN':'S/ ') ?? '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p role="status">No se encontraron matrículas con esos filtros.</p>
+      }
+    } @else {
+      <p>Selecciona al menos un filtro para buscar.</p>
+    }
+  }
+</main>

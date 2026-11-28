@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { Categoria } from '../models/categoria';
 import { Pais } from '../models/pais';
 import { Datacatalogo } from '../models/datacatalogo';
+import { EstadoMatricula, EstudianteMatricula, SeccionMatricula } from '../models/matricula';
 import { AppSettings } from '../app.settings';
 
 
@@ -24,5 +25,17 @@ export class UtilService {
 
   listaTipoProveedor(): Observable<Datacatalogo[]>{
     return this.http.get<Datacatalogo[]>(AppSettings.API_ENDPOINT + '/util/listaTipoProveedor')
+  }
+
+  listaEstudiantes(): Observable<EstudianteMatricula[]> {
+    return this.http.get<EstudianteMatricula[]>(AppSettings.API_ENDPOINT + '/util/listaEstudiantes');
+  }
+
+  listaSecciones(): Observable<SeccionMatricula[]> {
+    return this.http.get<SeccionMatricula[]>(AppSettings.API_ENDPOINT + '/util/listaSecciones');
+  }
+
+  listaEstadoDeMatricula(): Observable<EstadoMatricula[]> {
+    return this.http.get<EstadoMatricula[]>(AppSettings.API_ENDPOINT + '/util/listaEstadoDeMatricula');
   }
 }

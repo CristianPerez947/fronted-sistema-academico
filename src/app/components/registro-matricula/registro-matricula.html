@@ -1,0 +1,71 @@
+<app-menu></app-menu>
+
+<main class="registro">
+  <mat-toolbar color="primary">
+    <h1>Registro de matrícula</h1>
+  </mat-toolbar>
+
+  @if (cargando()) {
+    <p role="status">Cargando estudiantes, secciones y estados…</p>
+  } @else if (errorCatalogos()) {
+    <p role="alert">{{ errorCatalogos() }}</p>
+    <button mat-stroked-button type="button" (click)="cargarListas()">Reintentar</button>
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="registrar()">
+      <mat-form-field>
+        <mat-label>Estudiante</mat-label>
+        <mat-select formControlName="idEstudiante" required>
+          @for (estudiante of estudiantes(); track estudiante.idEstudiante) {
+            <mat-option [value]="estudiante.idEstudiante">
+              {{ estudiante.codigoEstudiante }} · {{ estudiante.usuario.nombreCompleto }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Sección</mat-label>
+        <mat-select formControlName="idSeccion" required>
+          @for (seccion of secciones(); track seccion.idSeccion) {
+            <mat-option [value]="seccion.idSeccion">
+              {{ seccion.curso.nombre }} · {{ seccion.aula }} · {{ seccion.periodo.descripcion }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Estado de matrícula</mat-label>
+        <mat-select formControlName="idEstadoMatricula" required>
+          @for (estado of estados(); track estado.idDataCatalogo) {
+            <mat-option [value]="estado.idDataCatalogo">{{ estado.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Fecha (opcional)</mat-label>
+        <input matInput [matDatepicker]="calendario" formControlName="fechaMatricula" readonly />
+        @if (formulario.controls.fechaMatricula.value) {
+          <button mat-button matSuffix type="button" [disabled]="enviando()"
+            (click)="formulario.controls.fechaMatricula.reset()">Borrar</button>
+        }
+        <mat-datepicker-toggle matIconSuffix [for]="calendario"></mat-datepicker-toggle>
+        <mat-datepicker #calendario></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Monto de pago (opcional)</mat-label>
+        <span matTextPrefix>S/&nbsp;</span>
+        <input matInput type="number" min="0" max="99999999.99" step="0.01" formControlName="montoPago" />
+        <mat-error>Ingresa un monto entre 0 y 99 999 999,99 con hasta dos decimales.</mat-error>
+      </mat-form-field>
+
+      <div class="acciones">
+        <button mat-raised-button color="primary" type="submit" [disabled]="formulario.invalid || enviando()">
+          {{ enviando() ? 'Procesando…' : 'Registrar matrícula' }}
+        </button>
+      </div>
+    </form>
+  }
+</main>
