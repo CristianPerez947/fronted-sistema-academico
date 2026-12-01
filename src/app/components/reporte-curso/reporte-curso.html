@@ -1,0 +1,46 @@
+<app-menu></app-menu>
+
+<main class="reporte">
+  <mat-toolbar color="primary">
+    <h1>Reporte de cursos</h1>
+  </mat-toolbar>
+
+  @if (cargando()) {
+    <p role="status">Cargando el reporte…</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button mat-stroked-button type="button" (click)="cargarReporte()">Reintentar</button>
+  } @else if (reporte(); as datos) {
+    @if (total()) {
+      <p>Total de cursos <strong>{{ total() }}</strong></p>
+      <div class="graficas">
+        <section aria-labelledby="titulo-niveles">
+          <h2 id="titulo-niveles">Cursos por nivel académico</h2>
+          <div class="grafica">
+            <canvas baseChart type="doughnut" [data]="datosPorNivel()"
+              [options]="opcionesNivel" aria-hidden="true"></canvas>
+          </div>
+          <dl>
+            @for (fila of datos.porNivel; track $index) {
+              <div><dt>{{ fila.etiqueta }}</dt><dd>{{ fila.cantidad }}</dd></div>
+            }
+          </dl>
+        </section>
+        <section aria-labelledby="titulo-areas">
+          <h2 id="titulo-areas">Cursos por área</h2>
+          <div class="grafica">
+            <canvas baseChart type="bar" [data]="datosPorArea()"
+              [options]="opcionesArea" aria-hidden="true"></canvas>
+          </div>
+          <dl>
+            @for (fila of datos.porArea; track $index) {
+              <div><dt>{{ fila.etiqueta }}</dt><dd>{{ fila.cantidad }}</dd></div>
+            }
+          </dl>
+        </section>
+      </div>
+    } @else {
+      <p role="status">Aún no hay cursos registrados.</p>
+    }
+  }
+</main>

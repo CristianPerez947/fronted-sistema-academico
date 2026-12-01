@@ -41,6 +41,19 @@ export class MenuComponent implements OnInit {
 
     const opciones = [...this.tokenService.getOpciones()];
     const tieneAccesoMatricula = opciones.some(opcion => opcion.ruta === 'registroMatricula');
+    const tieneAccesoCurso = opciones.some(opcion => opcion.ruta === 'crudCurso');
+    const tieneAccesoEstudiante = opciones.some(opcion => opcion.ruta === 'crudUsuario');
+    if (tieneAccesoEstudiante) {
+      if (!opciones.some(opcion => opcion.ruta === 'registroEstudiante')) {
+        opciones.push({ nombre: 'Estudiante', ruta: 'registroEstudiante', tipo: 1 });
+      }
+      if (!opciones.some(opcion => opcion.ruta === 'consultaEstudiante')) {
+        opciones.push({ nombre: 'Estudiante', ruta: 'consultaEstudiante', tipo: 2 });
+      }
+    }
+    if (tieneAccesoCurso && !opciones.some(opcion => opcion.ruta === 'consultaCurso')) {
+      opciones.push({ nombre: 'Curso', ruta: 'consultaCurso', tipo: 2 });
+    }
     if (tieneAccesoMatricula && !opciones.some(opcion => opcion.ruta === 'consultaMatricula')) {
       opciones.push({ nombre: 'Matrícula', ruta: 'consultaMatricula', tipo: 2 });
     }
@@ -62,13 +75,23 @@ export class MenuComponent implements OnInit {
       }))
       .filter(g => g.opciones.length > 0);
 
+    const opcionesReportes: Opcion[] = [];
     if (tieneAccesoMatricula) {
+      opcionesReportes.push({ nombre: 'Matrícula', ruta: 'reporteMatricula' });
+    }
+    if (tieneAccesoCurso) {
+      opcionesReportes.push({ nombre: 'Curso', ruta: 'reporteCurso' });
+    }
+    if (tieneAccesoEstudiante) {
+      opcionesReportes.push({ nombre: 'Estudiante', ruta: 'reporteEstudiante' });
+    }
+    if (opcionesReportes.length) {
       const indiceConsultas = this.grupos.findIndex(grupo => grupo.id === 'Consultas');
       this.grupos.splice(indiceConsultas + 1, 0, {
         id: 'Reportes',
         titulo: 'Reportes',
         icono: 'fa-chart-bar',
-        opciones: [{ nombre: 'Matrícula', ruta: 'reporteMatricula' }],
+        opciones: opcionesReportes,
       });
     }
   }

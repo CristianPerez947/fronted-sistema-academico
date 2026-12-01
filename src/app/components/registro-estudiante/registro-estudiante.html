@@ -1,0 +1,54 @@
+<app-menu></app-menu>
+
+<main class="registro">
+  <mat-toolbar color="primary">
+    <h1>Registro de estudiante</h1>
+  </mat-toolbar>
+
+  @if (cargando()) {
+    <p role="status">Cargando los catálogos…</p>
+  } @else if (errorCatalogos()) {
+    <p role="alert">{{ errorCatalogos() }}</p>
+    <button mat-stroked-button type="button" (click)="cargarCatalogos()">Reintentar</button>
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="registrar()">
+      <mat-form-field>
+        <mat-label>Código de estudiante</mat-label>
+        <input matInput formControlName="codigoEstudiante" maxlength="20" required />
+        <mat-error>Ingresa un código de hasta 20 caracteres.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Usuario</mat-label>
+        <mat-select formControlName="idUsuario" required>
+          @for (usuario of usuarios(); track usuario.idUsuario) {
+            <mat-option [value]="usuario.idUsuario">{{ usuario.nombreCompleto }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Carrera</mat-label>
+        <mat-select formControlName="idCarrera" required>
+          @for (carrera of carreras(); track carrera.idDataCatalogo) {
+            <mat-option [value]="carrera.idDataCatalogo">{{ carrera.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="estado">
+          <mat-option value="1">Activo</mat-option>
+          <mat-option value="0">Inactivo</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="acciones">
+        <button mat-raised-button color="primary" type="submit" [disabled]="formulario.invalid || enviando()">
+          {{ enviando() ? 'Procesando…' : 'Registrar estudiante' }}
+        </button>
+      </div>
+    </form>
+  }
+</main>

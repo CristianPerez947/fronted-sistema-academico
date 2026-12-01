@@ -1,0 +1,84 @@
+<app-menu></app-menu>
+
+<main class="consulta">
+  <mat-toolbar color="primary">
+    <h1>Consulta de estudiantes</h1>
+  </mat-toolbar>
+
+  @if (cargandoFiltros()) {
+    <p role="status">Cargando las carreras…</p>
+  } @else if (errorFiltros()) {
+    <p role="alert">No se pudieron cargar las carreras.</p>
+    <button mat-stroked-button type="button" (click)="cargarFiltros()">Reintentar</button>
+  } @else {
+    <form [formGroup]="filtros" (ngSubmit)="buscar()">
+      <mat-form-field>
+        <mat-label>Carrera</mat-label>
+        <mat-select formControlName="idCarrera" placeholder="Todas las carreras">
+          <mat-option [value]="null">Todas las carreras</mat-option>
+          @for (carrera of carreras(); track carrera.idDataCatalogo) {
+            <mat-option [value]="carrera.idDataCatalogo">{{ carrera.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="estado" placeholder="Todos los estados">
+          <mat-option [value]="null">Todos los estados</mat-option>
+          <mat-option value="1">Activo</mat-option>
+          <mat-option value="0">Inactivo</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="acciones">
+        <button mat-raised-button color="primary" type="submit"
+          [disabled]="buscando() || (filtros.controls.idCarrera.value === null && filtros.controls.estado.value === null)">
+          Buscar
+        </button>
+      </div>
+    </form>
+
+    @if (buscando()) {
+      <p role="status">Buscando estudiantes…</p>
+    } @else if (errorConsulta()) {
+      <p role="alert">{{ errorConsulta() }}</p>
+    } @else if (resultados(); as filas) {
+      @if (filas.length) {
+        <div class="resultados">
+          <table class="table table-striped align-middle">
+            <caption class="caption-top">Estudiantes encontrados ({{ filas.length }})</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Carrera</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (estudiante of filas; track estudiante.idEstudiante) {
+                <tr>
+                  <td>{{ estudiante.codigoEstudiante }}</td>
+                  <td>{{ estudiante.nombreEstudiante }}</td>
+                  <td>{{ estudiante.carrera }}</td>
+                  <td>
+                    @switch (estudiante.estado) {
+                      @case ('1') { Activo }
+                      @case ('0') { Inactivo }
+                      @default { {{ estudiante.estado || '—' }} }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p role="status">No se encontraron estudiantes con esos filtros.</p>
+      }
+    } @else {
+      <p>Selecciona al menos un filtro para buscar.</p>
+    }
+  }
+</main>

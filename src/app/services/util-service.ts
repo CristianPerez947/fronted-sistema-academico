@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 import { Categoria } from '../models/categoria';
 import { Pais } from '../models/pais';
 import { Datacatalogo } from '../models/datacatalogo';
+import { UsuarioEstudiante } from '../models/estudiante';
 import { EstadoMatricula, EstudianteMatricula, SeccionMatricula } from '../models/matricula';
 import { AppSettings } from '../app.settings';
 
@@ -25,6 +26,27 @@ export class UtilService {
 
   listaTipoProveedor(): Observable<Datacatalogo[]>{
     return this.http.get<Datacatalogo[]>(AppSettings.API_ENDPOINT + '/util/listaTipoProveedor')
+  }
+
+  catalogosCurso() {
+    return forkJoin({
+      niveles: this.http.get<Pick<Datacatalogo, 'idDataCatalogo' | 'descripcion'>[]>(
+        AppSettings.API_ENDPOINT + '/util/listaNivelAcademico',
+      ),
+      areas: this.http.get<Pick<Datacatalogo, 'idDataCatalogo' | 'descripcion'>[]>(
+        AppSettings.API_ENDPOINT + '/util/listaAreaDeCurso',
+      ),
+    });
+  }
+
+  listaUsuarios() {
+    return this.http.get<UsuarioEstudiante[]>(AppSettings.API_ENDPOINT + '/util/listaUsuarios');
+  }
+
+  listaCarrera() {
+    return this.http.get<Pick<Datacatalogo, 'idDataCatalogo' | 'descripcion'>[]>(
+      AppSettings.API_ENDPOINT + '/util/listaCarrera',
+    );
   }
 
   listaEstudiantes(): Observable<EstudianteMatricula[]> {

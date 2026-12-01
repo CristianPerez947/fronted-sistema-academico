@@ -1,0 +1,66 @@
+<app-menu></app-menu>
+
+<main class="registro">
+  <mat-toolbar color="primary">
+    <h1>Registro de curso</h1>
+  </mat-toolbar>
+
+  @if (cargando()) {
+    <p role="status">Cargando los catálogos…</p>
+  } @else if (errorCatalogos()) {
+    <p role="alert">{{ errorCatalogos() }}</p>
+    <button mat-stroked-button type="button" (click)="cargarCatalogos()">Reintentar</button>
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="registrar()">
+      <mat-form-field>
+        <mat-label>Código</mat-label>
+        <input matInput formControlName="codigoCurso" maxlength="20" required />
+        <mat-error>Ingresa un código de hasta 20 caracteres.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="nombre" maxlength="100" required />
+        <mat-error>Ingresa un nombre de hasta 100 caracteres.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Nivel académico</mat-label>
+        <mat-select formControlName="idNivel" required>
+          @for (nivel of niveles(); track nivel.idDataCatalogo) {
+            <mat-option [value]="nivel.idDataCatalogo">{{ nivel.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Área del curso</mat-label>
+        <mat-select formControlName="idAreaCurso" required>
+          @for (area of areas(); track area.idDataCatalogo) {
+            <mat-option [value]="area.idDataCatalogo">{{ area.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Créditos</mat-label>
+        <input matInput type="number" min="0" max="2147483647" step="1" formControlName="creditos" required />
+        <mat-error>Ingresa un número entero de créditos mayor o igual a cero.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="estado">
+          <mat-option value="1">Activo</mat-option>
+          <mat-option value="0">Inactivo</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="acciones">
+        <button mat-raised-button color="primary" type="submit" [disabled]="formulario.invalid || enviando()">
+          {{ enviando() ? 'Procesando…' : 'Registrar curso' }}
+        </button>
+      </div>
+    </form>
+  }
+</main>

@@ -1,0 +1,90 @@
+<app-menu></app-menu>
+
+<main class="consulta">
+  <mat-toolbar color="primary">
+    <h1>Consulta de cursos</h1>
+  </mat-toolbar>
+
+  @if (cargandoFiltros()) {
+    <p role="status">Cargando los filtros…</p>
+  } @else if (errorFiltros()) {
+    <p role="alert">No se pudieron cargar los filtros.</p>
+    <button mat-stroked-button type="button" (click)="cargarFiltros()">Reintentar</button>
+  } @else {
+    <form [formGroup]="filtros" (ngSubmit)="buscar()">
+      <mat-form-field>
+        <mat-label>Nivel académico</mat-label>
+        <mat-select formControlName="idNivel" placeholder="Todos los niveles">
+          <mat-option [value]="null">Todos los niveles</mat-option>
+          @for (nivel of niveles(); track nivel.idDataCatalogo) {
+            <mat-option [value]="nivel.idDataCatalogo">{{ nivel.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Área del curso</mat-label>
+        <mat-select formControlName="idAreaCurso" placeholder="Todas las áreas">
+          <mat-option [value]="null">Todas las áreas</mat-option>
+          @for (area of areas(); track area.idDataCatalogo) {
+            <mat-option [value]="area.idDataCatalogo">{{ area.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="acciones">
+        <button mat-raised-button color="primary" type="submit"
+          [disabled]="buscando() || (filtros.controls.idNivel.value === null
+            && filtros.controls.idAreaCurso.value === null)">
+          Buscar
+        </button>
+      </div>
+    </form>
+
+    @if (buscando()) {
+      <p role="status">Buscando cursos…</p>
+    } @else if (errorConsulta()) {
+      <p role="alert">{{ errorConsulta() }}</p>
+    } @else if (resultados(); as filas) {
+      @if (filas.length) {
+        <div class="resultados">
+          <table class="table table-striped align-middle">
+            <caption class="caption-top">Cursos encontrados ({{ filas.length }})</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Nivel académico</th>
+                <th scope="col">Área del curso</th>
+                <th scope="col">Créditos</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (curso of filas; track curso.idCurso) {
+                <tr>
+                  <td>{{ curso.codigoCurso }}</td>
+                  <td>{{ curso.nombre }}</td>
+                  <td>{{ curso.nivel }}</td>
+                  <td>{{ curso.areaCurso }}</td>
+                  <td>{{ curso.creditos ?? '—' }}</td>
+                  <td>
+                    @switch (curso.estado) {
+                      @case ('1') { Activo }
+                      @case ('0') { Inactivo }
+                      @default { {{ curso.estado || '—' }} }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p role="status">No se encontraron cursos con esos filtros.</p>
+      }
+    } @else {
+      <p>Selecciona al menos un filtro para buscar.</p>
+    }
+  }
+</main>

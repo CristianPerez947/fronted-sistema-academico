@@ -32,6 +32,14 @@ export const routes: Routes = [
     //Registrar dos tablas relacionadas con Ubigeo
     { path: 'registroDocente', component: RegistroDocente },
     {
+      path: 'crudCurso',
+      loadComponent: () => import('./components/registro-curso/registro-curso').then(m => m.RegistroCurso),
+    },
+    {
+      path: 'registroEstudiante',
+      loadComponent: () => import('./components/registro-estudiante/registro-estudiante').then(m => m.RegistroEstudiante),
+    },
+    {
       path: 'registroMatricula',
       loadComponent: () => import('./components/registro-matricula/registro-matricula').then(m => m.RegistroMatricula),
     },
@@ -42,6 +50,14 @@ export const routes: Routes = [
 
     //Consultas
     { path: 'consultaProveedor', component: ConsultaDinamicaProveedor },
+    {
+      path: 'consultaCurso',
+      loadComponent: () => import('./components/consulta-curso/consulta-curso').then(m => m.ConsultaCurso),
+    },
+    {
+      path: 'consultaEstudiante',
+      loadComponent: () => import('./components/consulta-estudiante/consulta-estudiante').then(m => m.ConsultaEstudiante),
+    },
     {
       path: 'consultaMatricula',
       loadComponent: () => import('./components/consulta-matricula/consulta-matricula').then(m => m.ConsultaMatricula),
@@ -63,6 +79,14 @@ export const routes: Routes = [
     //npm install ng2-charts chart.js
     //npm ls ng2-charts chart.js
     { path: 'reporteProveedor', component: ReporteProveedor },
+    {
+      path: 'reporteCurso',
+      loadComponent: () => import('./components/reporte-curso/reporte-curso').then(m => m.ReporteCurso),
+    },
+    {
+      path: 'reporteEstudiante',
+      loadComponent: () => import('./components/reporte-estudiante/reporte-estudiante').then(m => m.ReporteEstudiante),
+    },
     {
       path: 'reporteMatricula',
       loadComponent: () => import('./components/reporte-matricula/reporte-matricula').then(m => m.ReporteMatricula),
